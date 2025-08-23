@@ -156,7 +156,7 @@ export default function ContactSection() {
                 </motion.div>
                 <div>
                   <p className="font-bold text-werket-yellow mb-1">Email</p>
-                  <p className="text-gray-300">hello@werketcreative.com</p>
+                  <p className="text-gray-300">werket.com.au</p>
                 </div>
               </motion.div>
 
