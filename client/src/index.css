@@ -152,4 +152,98 @@
   .bg-werket-gray {
     background-color: var(--werket-gray);
   }
+
+  /* Creative Animation Classes */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from { box-shadow: 0 0 20px rgba(128, 122, 255, 0.4); }
+    to { box-shadow: 0 0 40px rgba(128, 122, 255, 0.8); }
+  }
+
+  .creative-border {
+    position: relative;
+    background: linear-gradient(45deg, transparent, rgba(128, 122, 255, 0.1), transparent);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .creative-border:before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: -1;
+    margin: -1px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, var(--werket-purple), var(--werket-yellow), var(--werket-purple));
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 238, 0, 0.5);
+  }
+
+  .bg-creative-gradient {
+    background: linear-gradient(45deg, 
+      rgba(128, 122, 255, 0.1) 0%, 
+      rgba(255, 238, 0, 0.1) 25%, 
+      rgba(128, 122, 255, 0.1) 50%, 
+      rgba(255, 238, 0, 0.1) 75%, 
+      rgba(128, 122, 255, 0.1) 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease-in-out infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .glitch-text {
+    position: relative;
+    color: var(--werket-yellow);
+    font-weight: bold;
+  }
+
+  .glitch-text:before,
+  .glitch-text:after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch-text:before {
+    animation: glitch-1 0.5s infinite;
+    color: var(--werket-purple);
+    z-index: -1;
+  }
+
+  .glitch-text:after {
+    animation: glitch-2 0.5s infinite;
+    color: rgba(255, 238, 0, 0.8);
+    z-index: -2;
+  }
+
+  @keyframes glitch-1 {
+    0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+    15%, 49% { transform: translate(-2px, 1px); }
+  }
+
+  @keyframes glitch-2 {
+    0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+    21%, 62% { transform: translate(2px, -1px); }
+  }
 }

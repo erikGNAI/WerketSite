@@ -1,10 +1,18 @@
-import { Lightbulb, Handshake, Eye, BookOpen } from "lucide-react";
+import { Lightbulb, Handshake, Eye, BookOpen, Globe, Zap } from "lucide-react";
+import { motion } from "framer-motion";
 
 const values = [
-  { icon: Lightbulb, label: "Innovation" },
-  { icon: Handshake, label: "Relationships" },
-  { icon: Eye, label: "Aesthetic Media" },
-  { icon: BookOpen, label: "Storytelling" }
+  { icon: Lightbulb, label: "Innovation", description: "Cutting-edge creative solutions" },
+  { icon: Handshake, label: "Relationships", description: "Built on trust and collaboration" },
+  { icon: Eye, label: "Aesthetic Media", description: "Visuals that captivate and convert" },
+  { icon: BookOpen, label: "Storytelling", description: "Narratives that resonate" }
+];
+
+const stats = [
+  { number: "20+", label: "Years Experience", icon: Globe },
+  { number: "200+", label: "Projects Delivered", icon: Zap },
+  { number: "6", label: "Countries Served", icon: Globe },
+  { number: "150+", label: "Happy Clients", icon: Handshake }
 ];
 
 export default function AboutSection() {
@@ -22,53 +30,177 @@ export default function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="scroll-reveal">
-            <img 
-              src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-              alt="Creative team collaboration" 
-              className="rounded-2xl shadow-2xl"
-              data-testid="about-image"
-            />
-          </div>
-          <div className="scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Where Quality Visuals Meet <span className="text-gradient">Effective Branding</span>
-            </h2>
-            <p className="text-lg text-werket-gray mb-6 leading-relaxed">
-              With an extensive track record spanning two decades, Werket Creative Agency has been at the forefront of content creation for renowned brands across the globe.
-            </p>
-            <p className="text-lg text-werket-gray mb-8 leading-relaxed">
+    <section id="about" className="py-24 bg-gradient-to-br from-werket-gray to-black text-white relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <motion.div 
+          className="absolute top-20 left-20 w-40 h-40 bg-werket-yellow rounded-full"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.1, 0.3, 0.1]
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div 
+          className="absolute bottom-20 right-20 w-32 h-32 bg-werket-purple rounded-full"
+          animate={{
+            y: [0, -30, 0],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header */}
+        <motion.div 
+          className="text-center mb-20"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-5xl md:text-7xl font-black mb-8">
+            WHERE <span className="text-werket-yellow">QUALITY</span><br />
+            MEETS <span className="text-werket-purple">CREATIVITY</span>
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Two decades of creating <span className="text-werket-yellow font-semibold">unforgettable brand experiences</span> across the globe
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-20 items-center mb-20">
+          {/* Image with Overlay */}
+          <motion.div 
+            className="relative group"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <div className="relative overflow-hidden rounded-3xl">
+              <img 
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                alt="Creative team collaboration" 
+                className="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-110"
+                data-testid="about-image"
+              />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              
+              {/* Floating Elements */}
+              <motion.div 
+                className="absolute top-6 right-6 w-16 h-16 bg-werket-yellow/20 backdrop-blur-sm rounded-full flex items-center justify-center"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                <Zap className="text-werket-yellow" size={24} />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <motion.p 
+              className="text-lg text-gray-300 mb-6 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
               From Australia and Germany to the Netherlands, Mexico, Canada, and the United States, our expertise knows no boundaries. We pride ourselves in our ability to think outside the box, pushing the boundaries of conventional creativity.
-            </p>
+            </motion.p>
             
-            <div className="grid grid-cols-2 gap-6 mb-8">
+            <motion.p 
+              className="text-lg text-gray-300 mb-12 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+            >
+              <span className="text-werket-yellow font-semibold">Werket is more than just a creative agency</span> — it's a harmonious blend of innovative strategies and stunning visual content that elevates your brand to new heights.
+            </motion.p>
+            
+            {/* Values Grid */}
+            <div className="grid grid-cols-2 gap-6 mb-12">
               {values.map((value, index) => {
                 const IconComponent = value.icon;
                 return (
-                  <div 
+                  <motion.div 
                     key={index}
-                    className="text-center p-4 bg-gray-50 rounded-xl"
+                    className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
                     data-testid={`value-${index}`}
+                    initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 0.8 + index * 0.1 }}
+                    whileHover={{ 
+                      scale: 1.05,
+                      backgroundColor: "rgba(128, 122, 255, 0.1)"
+                    }}
                   >
-                    <IconComponent className="text-werket-purple mx-auto mb-2" size={48} />
-                    <h4 className="font-semibold text-werket-gray">{value.label}</h4>
-                  </div>
+                    <IconComponent className="text-werket-yellow mx-auto mb-3" size={36} />
+                    <h4 className="font-bold text-white mb-1">{value.label}</h4>
+                    <p className="text-sm text-gray-400">{value.description}</p>
+                  </motion.div>
                 );
               })}
             </div>
 
-            <button
+            <motion.button
               onClick={() => scrollToSection("contact")}
-              className="bg-werket-yellow text-werket-gray px-8 py-4 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 hover-lift inline-block"
+              className="bg-gradient-to-r from-werket-yellow to-yellow-400 text-black px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all duration-300"
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 20px 40px rgba(255, 238, 0, 0.3)"
+              }}
+              whileTap={{ scale: 0.95 }}
               data-testid="button-learn-more"
             >
-              Learn More About Us
-            </button>
-          </div>
+              Work With Us
+            </motion.button>
+          </motion.div>
         </div>
+
+        {/* Stats Section */}
+        <motion.div 
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          viewport={{ once: true }}
+        >
+          {stats.map((stat, index) => {
+            const IconComponent = stat.icon;
+            return (
+              <motion.div 
+                key={index}
+                className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-werket-purple/20"
+                whileHover={{ 
+                  scale: 1.05,
+                  borderColor: "rgba(255, 238, 0, 0.4)"
+                }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <IconComponent className="text-werket-yellow mx-auto mb-4" size={32} />
+                <div className="text-3xl font-black text-werket-yellow mb-2">{stat.number}</div>
+                <p className="text-gray-300 font-medium">{stat.label}</p>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );

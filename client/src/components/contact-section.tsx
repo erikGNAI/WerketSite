@@ -1,4 +1,4 @@
-import { MapPin, Mail, Phone, Instagram, Linkedin } from "lucide-react";
+import { MapPin, Mail, Phone, Instagram, Linkedin, Send, Sparkles } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactInquirySchema } from "@shared/schema";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -23,28 +24,40 @@ export default function ContactSection() {
       email: "",
       company: "",
       service: "",
-      message: ""
-    }
+      message: "",
+    },
   });
 
   const contactMutation = useMutation({
     mutationFn: async (data: InsertContactInquiry) => {
-      return apiRequest("POST", "/api/contact", data);
+      const response = await apiRequest('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      return response.json();
     },
     onSuccess: () => {
       toast({
-        title: "Message sent successfully!",
-        description: "Thank you for your inquiry. We'll get back to you soon.",
+        title: "Message sent!",
+        description: "We'll get back to you soon.",
       });
       form.reset();
     },
-    onError: (error) => {
+    onError: () => {
       toast({
-        title: "Error sending message",
-        description: "Please try again later or contact us directly.",
+        title: "Error",
+        description: "Failed to send message. Please try again.",
         variant: "destructive",
       });
-    }
+    },
   });
 
   const onSubmit = (data: InsertContactInquiry) => {
@@ -52,185 +65,317 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 bg-gradient-to-br from-black via-werket-gray to-black text-white relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 opacity-20">
+        <motion.div 
+          className="absolute top-40 left-20 w-32 h-32 bg-werket-yellow rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.5, 1],
+            opacity: [0.2, 0.4, 0.2]
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div 
+          className="absolute bottom-40 right-20 w-40 h-40 bg-werket-purple rounded-full blur-3xl"
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.3, 0.1, 0.3]
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header */}
+        <motion.div 
+          className="text-center mb-20"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-5xl md:text-7xl font-black mb-8">
+            LET'S <span className="text-werket-yellow">CREATE</span><br />
+            SOMETHING <span className="text-werket-purple">AMAZING</span>
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Ready to <span className="text-werket-yellow font-semibold">transform your brand</span>? Let's discuss your vision and make it reality.
+          </p>
+        </motion.div>
+
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          <div className="scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Ready to <span className="text-gradient">Innovate</span> Your Brand?
-            </h2>
-            <p className="text-xl text-werket-gray mb-8 leading-relaxed">
-              Let's discuss your project and how we can help elevate your brand to the next level. Get in touch for a free consultation.
-            </p>
-
-            <div className="space-y-6">
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-werket-purple/10 rounded-full flex items-center justify-center mr-4">
-                  <MapPin className="text-werket-purple" size={20} />
-                </div>
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <div className="space-y-8 mb-12">
+              <motion.div 
+                className="flex items-center group"
+                whileHover={{ x: 10 }}
+                transition={{ duration: 0.3 }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-werket-purple/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-purple/30"
+                  whileHover={{ 
+                    backgroundColor: "rgba(128, 122, 255, 0.3)",
+                    scale: 1.1
+                  }}
+                >
+                  <MapPin className="text-werket-purple" size={24} />
+                </motion.div>
                 <div>
-                  <p className="font-semibold text-werket-gray">Location</p>
-                  <p className="text-werket-gray">Melbourne, Australia</p>
+                  <p className="font-bold text-werket-yellow mb-1">Location</p>
+                  <p className="text-gray-300">Melbourne, Australia</p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-werket-purple/10 rounded-full flex items-center justify-center mr-4">
-                  <Mail className="text-werket-purple" size={20} />
-                </div>
+              <motion.div 
+                className="flex items-center group"
+                whileHover={{ x: 10 }}
+                transition={{ duration: 0.3 }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-werket-yellow/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-yellow/30"
+                  whileHover={{ 
+                    backgroundColor: "rgba(255, 238, 0, 0.3)",
+                    scale: 1.1
+                  }}
+                >
+                  <Mail className="text-werket-yellow" size={24} />
+                </motion.div>
                 <div>
-                  <p className="font-semibold text-werket-gray">Email</p>
-                  <p className="text-werket-gray">hello@werketcreative.com</p>
+                  <p className="font-bold text-werket-yellow mb-1">Email</p>
+                  <p className="text-gray-300">hello@werketcreative.com</p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-werket-purple/10 rounded-full flex items-center justify-center mr-4">
-                  <Phone className="text-werket-purple" size={20} />
-                </div>
+              <motion.div 
+                className="flex items-center group"
+                whileHover={{ x: 10 }}
+                transition={{ duration: 0.3 }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-werket-purple/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-purple/30"
+                  whileHover={{ 
+                    backgroundColor: "rgba(128, 122, 255, 0.3)",
+                    scale: 1.1
+                  }}
+                >
+                  <Phone className="text-werket-purple" size={24} />
+                </motion.div>
                 <div>
-                  <p className="font-semibold text-werket-gray">Phone</p>
-                  <p className="text-werket-gray">+61 3 1234 5678</p>
+                  <p className="font-bold text-werket-yellow mb-1">Phone</p>
+                  <p className="text-gray-300">+61 3 1234 5678</p>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
-            <div className="mt-8">
-              <p className="text-werket-gray mb-4">Follow us:</p>
+            <div className="border-t border-werket-purple/20 pt-8">
+              <p className="text-werket-yellow mb-6 font-semibold">Follow Our Journey:</p>
               <div className="flex space-x-4">
-                <a 
+                <motion.a 
                   href="#" 
-                  className="w-10 h-10 bg-werket-purple rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-colors"
+                  className="w-14 h-14 bg-gradient-to-br from-werket-purple to-purple-600 rounded-2xl flex items-center justify-center text-white shadow-lg"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  whileTap={{ scale: 0.95 }}
                   data-testid="social-instagram"
                 >
-                  <Instagram size={20} />
-                </a>
-                <a 
+                  <Instagram size={24} />
+                </motion.a>
+                <motion.a 
                   href="#" 
-                  className="w-10 h-10 bg-werket-purple rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-colors"
+                  className="w-14 h-14 bg-gradient-to-br from-werket-yellow to-yellow-400 rounded-2xl flex items-center justify-center text-black shadow-lg"
+                  whileHover={{ scale: 1.1, rotate: -5 }}
+                  whileTap={{ scale: 0.95 }}
                   data-testid="social-linkedin"
                 >
-                  <Linkedin size={20} />
-                </a>
+                  <Linkedin size={24} />
+                </motion.a>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="scroll-reveal">
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="bg-gray-50 p-8 rounded-2xl space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <div className="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-werket-purple/20 shadow-2xl">
+              <motion.div 
+                className="flex items-center mb-8"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <Sparkles className="text-werket-yellow mr-3" size={24} />
+                <h3 className="text-2xl font-bold text-white">Start Your Project</h3>
+              </motion.div>
+
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <FormField
+                      control={form.control}
+                      name="firstName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-gray-300">First Name</FormLabel>
+                          <FormControl>
+                            <Input 
+                              {...field} 
+                              className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                              data-testid="input-firstname" 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="lastName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-gray-300">Last Name</FormLabel>
+                          <FormControl>
+                            <Input 
+                              {...field} 
+                              className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                              data-testid="input-lastname" 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
                   <FormField
                     control={form.control}
-                    name="firstName"
+                    name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>First Name</FormLabel>
+                        <FormLabel className="text-gray-300">Email</FormLabel>
                         <FormControl>
-                          <Input {...field} data-testid="input-firstname" />
+                          <Input 
+                            type="email" 
+                            {...field} 
+                            className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                            data-testid="input-email" 
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
+
                   <FormField
                     control={form.control}
-                    name="lastName"
+                    name="company"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Last Name</FormLabel>
+                        <FormLabel className="text-gray-300">Company</FormLabel>
                         <FormControl>
-                          <Input {...field} data-testid="input-lastname" />
+                          <Input 
+                            {...field} 
+                            value={field.value || ""}
+                            className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                            data-testid="input-company" 
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                </div>
 
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input type="email" {...field} data-testid="input-email" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                  <FormField
+                    control={form.control}
+                    name="service"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300">Service Interest</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value || ""}>
+                          <FormControl>
+                            <SelectTrigger 
+                              className="bg-white/10 border-werket-purple/30 text-white focus:border-werket-yellow"
+                              data-testid="select-service"
+                            >
+                              <SelectValue placeholder="Select a service" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="bg-werket-gray border-werket-purple/30">
+                            <SelectItem value="branding" className="text-white hover:bg-werket-purple/20">Creative Branding</SelectItem>
+                            <SelectItem value="production" className="text-white hover:bg-werket-purple/20">Content Production</SelectItem>
+                            <SelectItem value="campaigns" className="text-white hover:bg-werket-purple/20">Integrated Campaigns</SelectItem>
+                            <SelectItem value="consultation" className="text-white hover:bg-werket-purple/20">Consultation</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                <FormField
-                  control={form.control}
-                  name="company"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Company</FormLabel>
-                      <FormControl>
-                        <Input {...field} data-testid="input-company" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="service"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Service Interest</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300">Message</FormLabel>
                         <FormControl>
-                          <SelectTrigger data-testid="select-service">
-                            <SelectValue placeholder="Select a service" />
-                          </SelectTrigger>
+                          <Textarea 
+                            {...field} 
+                            rows={4}
+                            placeholder="Tell us about your vision..."
+                            className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow resize-none"
+                            data-testid="textarea-message"
+                          />
                         </FormControl>
-                        <SelectContent>
-                          <SelectItem value="branding">Creative Branding</SelectItem>
-                          <SelectItem value="production">Content Production</SelectItem>
-                          <SelectItem value="campaigns">Integrated Campaigns</SelectItem>
-                          <SelectItem value="consultation">Consultation</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Message</FormLabel>
-                      <FormControl>
-                        <Textarea 
-                          {...field} 
-                          rows={4}
-                          placeholder="Tell us about your project..."
-                          className="resize-none"
-                          data-testid="textarea-message"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <Button 
-                  type="submit" 
-                  className="w-full bg-werket-purple text-white py-4 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-200 hover-lift"
-                  disabled={contactMutation.isPending}
-                  data-testid="button-submit-contact"
-                >
-                  {contactMutation.isPending ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </Form>
-          </div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6 }}
+                  >
+                    <Button 
+                      type="submit" 
+                      className="w-full bg-gradient-to-r from-werket-yellow to-yellow-400 text-black py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 group"
+                      disabled={contactMutation.isPending}
+                      data-testid="button-submit-contact"
+                    >
+                      <motion.div 
+                        className="flex items-center justify-center"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        {contactMutation.isPending ? "Sending..." : (
+                          <>
+                            <Send className="mr-2 group-hover:translate-x-1 transition-transform duration-300" size={20} />
+                            Send Message
+                          </>
+                        )}
+                      </motion.div>
+                    </Button>
+                  </motion.div>
+                </form>
+              </Form>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
