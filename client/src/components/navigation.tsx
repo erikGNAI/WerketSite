@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
 import werketLogo from "@assets/Werket logo (150dpi)-01_1755914433796.png";
 
 export default function Navigation() {
@@ -13,9 +12,8 @@ export default function Navigation() {
       let current = '';
       
       sections.forEach(section => {
-        const htmlSection = section as HTMLElement;
-        const sectionTop = htmlSection.offsetTop - 100;
-        const sectionHeight = htmlSection.clientHeight;
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
         
         if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
           current = section.getAttribute('id') || '';
@@ -55,20 +53,14 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <motion.div 
-            className="flex-shrink-0 cursor-pointer flex items-center" 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            data-testid="logo-werket"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
+          <div className="flex-shrink-0">
             <img 
               src={werketLogo} 
               alt="Werket Creative Logo" 
               className="h-8 w-auto"
+              data-testid="logo-werket"
             />
-            <span className="ml-2 text-werket-gray font-black text-lg hidden sm:block">WERKET</span>
-          </motion.div>
+          </div>
           
           {/* Desktop Navigation */}
           <div className="hidden md:block">
@@ -114,14 +106,11 @@ export default function Navigation() {
       }`}>
         <div className="flex flex-col p-6">
           <div className="flex justify-between items-center mb-8">
-            <div className="flex items-center">
-              <img 
-                src={werketLogo} 
-                alt="Werket Creative Logo" 
-                className="h-8 w-auto"
-              />
-              <span className="ml-2 text-werket-gray font-black text-lg">WERKET</span>
-            </div>
+            <img 
+              src={werketLogo} 
+              alt="Werket Creative Logo" 
+              className="h-8 w-auto"
+            />
             <button 
               onClick={() => setIsMenuOpen(false)}
               className="text-werket-gray hover:text-werket-purple"
