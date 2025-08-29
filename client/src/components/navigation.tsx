@@ -50,15 +50,15 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+    <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
             <img 
               src={werketLogo} 
               alt="Werket Creative Logo" 
-              className="h-8 w-auto"
+              className="h-6 sm:h-8 w-auto"
               data-testid="logo-werket"
             />
           </div>
@@ -80,7 +80,7 @@ export default function Navigation() {
               ))}
               <button
                 onClick={() => scrollToSection("contact")}
-                className="bg-werket-purple text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-200 font-medium"
+                className="bg-werket-purple text-white px-4 sm:px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-200 font-medium text-sm sm:text-base"
                 data-testid="nav-contact-button"
               >
                 Contact
@@ -102,15 +102,15 @@ export default function Navigation() {
       </div>
       
       {/* Mobile Navigation */}
-      <div className={`fixed top-0 right-0 h-full w-80 bg-white shadow-2xl md:hidden transform transition-transform duration-300 ${
+      <div className={`fixed top-0 right-0 h-full w-72 sm:w-80 bg-white shadow-2xl md:hidden transform transition-transform duration-300 ${
         isMenuOpen ? 'translate-x-0' : 'translate-x-full'
       }`}>
-        <div className="flex flex-col p-6">
-          <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col p-4 sm:p-6">
+          <div className="flex justify-between items-center mb-6 sm:mb-8">
             <img 
               src={werketLogo} 
               alt="Werket Creative Logo" 
-              className="h-8 w-auto"
+              className="h-6 sm:h-8 w-auto"
             />
             <button 
               onClick={() => setIsMenuOpen(false)}
@@ -120,12 +120,12 @@ export default function Navigation() {
               <X size={24} />
             </button>
           </div>
-          <div className="flex flex-col space-y-6">
+          <div className="flex flex-col space-y-4 sm:space-y-6">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className="text-werket-gray hover:text-werket-purple transition-colors duration-200 font-medium text-lg text-left"
+                className="text-werket-gray hover:text-werket-purple transition-colors duration-200 font-medium text-base sm:text-lg text-left"
                 data-testid={`mobile-nav-link-${link.id}`}
               >
                 {link.label}
@@ -133,7 +133,7 @@ export default function Navigation() {
             ))}
             <button
               onClick={() => scrollToSection("contact")}
-              className="bg-werket-purple text-white px-6 py-3 rounded-full hover:bg-opacity-90 transition-all duration-200 font-medium text-center"
+              className="bg-werket-purple text-white px-6 py-3 rounded-full hover:bg-opacity-90 transition-all duration-200 font-medium text-center text-sm sm:text-base"
               data-testid="mobile-nav-contact-button"
             >
               Contact

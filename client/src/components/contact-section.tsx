@@ -30,7 +30,7 @@ export default function ContactSection() {
 
   const contactMutation = useMutation({
     mutationFn: async (data: InsertContactInquiry) => {
-      const response = await apiRequest('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -103,23 +103,30 @@ export default function ContactSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-5xl md:text-7xl font-black mb-8">
-            LET'S <span className="text-werket-yellow">CREATE</span><br />
-            SOMETHING <span className="text-werket-purple">AMAZING</span>
+          <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 relative">
+            LET'S <span className="text-werket-yellow relative">
+              CREATE
+              <div className="absolute -top-1 -right-2 sm:-top-2 sm:-right-4 w-4 h-4 sm:w-8 sm:h-8 bg-werket-purple transform rotate-45"></div>
+            </span><br />
+            SOMETHING <span className="text-werket-purple relative">
+              AMAZING
+              <div className="absolute bottom-0 left-0 w-12 h-2 sm:w-20 sm:h-3 bg-werket-yellow"></div>
+              <div className="absolute -top-2 right-1/3 w-3 h-6 sm:w-6 sm:h-12 bg-werket-gray transform skew-x-12"></div>
+            </span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4 sm:px-0">
             Ready to <span className="text-werket-yellow font-semibold">transform your brand</span>? Let's discuss your vision and make it reality.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start px-4 sm:px-0">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="space-y-8 mb-12">
+            <div className="space-y-6 sm:space-y-8 mb-8 sm:mb-12">
               <motion.div 
                 className="flex items-center group"
                 whileHover={{ x: 10 }}

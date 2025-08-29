@@ -130,7 +130,7 @@ export default function HeroSection() {
             transition={{ duration: 1, delay: 0.2 }}
           >
             <motion.h1 
-              className="text-6xl md:text-8xl font-black text-white mb-6 leading-none relative"
+              className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-6 leading-none relative"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -142,9 +142,9 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
                 WERKET
-                {/* Geometric cut-out shapes */}
-                <div className="absolute -top-4 -right-4 w-8 h-8 bg-werket-purple transform rotate-45"></div>
-                <div className="absolute top-1/2 -left-6 w-4 h-12 bg-werket-yellow transform -skew-x-12"></div>
+                {/* Mobile-optimized geometric shapes */}
+                <div className="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 w-4 h-4 sm:w-8 sm:h-8 bg-werket-purple transform rotate-45"></div>
+                <div className="absolute top-1/2 -left-3 sm:-left-6 w-2 h-6 sm:w-4 sm:h-12 bg-werket-yellow transform -skew-x-12"></div>
               </motion.span>
               <motion.span 
                 className="block relative"
@@ -153,14 +153,14 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
                 CREATIVE
-                {/* More geometric elements */}
-                <div className="absolute top-0 right-0 w-6 h-6 bg-werket-gray transform rotate-12"></div>
-                <div className="absolute -bottom-2 left-1/4 w-12 h-3 bg-werket-purple"></div>
+                {/* Mobile-responsive geometric elements */}
+                <div className="absolute top-0 right-0 w-3 h-3 sm:w-6 sm:h-6 bg-werket-gray transform rotate-12"></div>
+                <div className="absolute -bottom-1 left-1/4 w-8 h-2 sm:w-12 sm:h-3 bg-werket-purple"></div>
               </motion.span>
             </motion.h1>
             
             <motion.p 
-              className="text-xl md:text-2xl text-gray-200 mb-12 max-w-2xl mx-auto font-light"
+              className="text-lg sm:text-xl md:text-2xl text-gray-200 mb-8 sm:mb-12 max-w-2xl mx-auto font-light px-4 sm:px-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
@@ -170,14 +170,14 @@ export default function HeroSection() {
             </motion.p>
             
             <motion.div 
-              className="flex flex-col sm:flex-row gap-6 justify-center"
+              className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center px-4 sm:px-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1 }}
             >
               <motion.button
                 onClick={() => scrollToSection("work")}
-                className="bg-werket-yellow text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all duration-300"
+                className="bg-werket-yellow text-black px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-yellow-400 transition-all duration-300 w-full sm:w-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 data-testid="button-see-our-work"
@@ -186,7 +186,7 @@ export default function HeroSection() {
               </motion.button>
               <motion.button
                 onClick={() => scrollToSection("contact")}
-                className="border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-werket-purple transition-all duration-300"
+                className="border-2 border-white text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-werket-purple transition-all duration-300 w-full sm:w-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 data-testid="button-start-project"

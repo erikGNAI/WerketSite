@@ -69,7 +69,7 @@ export default function AboutSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-5xl md:text-7xl font-black mb-8 relative">
+          <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 relative">
             WHERE <span className="text-werket-yellow relative">
               QUALITY
               <div className="absolute -top-4 -right-8 w-12 h-4 bg-werket-purple transform skew-x-12"></div>
@@ -81,12 +81,12 @@ export default function AboutSection() {
             </span>
             <div className="absolute -left-8 top-1/2 w-4 h-20 bg-werket-yellow transform -skew-y-12 -translate-y-1/2"></div>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4 sm:px-0">
             Two decades of creating <span className="text-werket-yellow font-semibold">unforgettable brand experiences</span> across the globe
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-20 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center mb-16 sm:mb-20 px-4 sm:px-0">
           {/* Image with Overlay */}
           <motion.div 
             className="relative group"
@@ -99,7 +99,7 @@ export default function AboutSection() {
               <img 
                 src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
                 alt="Creative team collaboration" 
-                className="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-110"
+                className="w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-110"
                 data-testid="about-image"
               />
               {/* Gradient overlay */}
@@ -124,7 +124,7 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <motion.p 
-              className="text-lg text-gray-300 mb-6 leading-relaxed"
+              className="text-base sm:text-lg text-gray-300 mb-6 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
@@ -168,7 +168,7 @@ export default function AboutSection() {
 
             <motion.button
               onClick={() => scrollToSection("contact")}
-              className="bg-werket-yellow text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all duration-300"
+              className="bg-werket-yellow text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-yellow-400 transition-all duration-300 w-full sm:w-auto"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-testid="button-learn-more"

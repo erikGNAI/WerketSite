@@ -125,7 +125,7 @@ export default function ServicesSection() {
           viewport={{ once: true }}
         >
           <motion.h2 
-            className="text-5xl md:text-7xl font-black mb-6 text-werket-gray relative"
+            className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 text-werket-gray relative"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
@@ -133,13 +133,13 @@ export default function ServicesSection() {
           >
             WHAT WE <span className="text-werket-purple relative">
               DO
-              <div className="absolute -top-2 -right-6 w-8 h-8 bg-werket-yellow transform rotate-45"></div>
-              <div className="absolute bottom-0 left-1/2 w-12 h-2 bg-werket-purple transform -translate-x-1/2"></div>
+              <div className="absolute -top-1 -right-3 sm:-top-2 sm:-right-6 w-4 h-4 sm:w-8 sm:h-8 bg-werket-yellow transform rotate-45"></div>
+              <div className="absolute bottom-0 left-1/2 w-8 h-1 sm:w-12 sm:h-2 bg-werket-purple transform -translate-x-1/2"></div>
             </span>
-            <div className="absolute -left-4 top-1/2 w-6 h-16 bg-werket-gray transform -skew-x-12 -translate-y-1/2"></div>
+            <div className="absolute -left-2 top-1/2 w-3 h-8 sm:-left-4 sm:w-6 sm:h-16 bg-werket-gray transform -skew-x-12 -translate-y-1/2"></div>
           </motion.h2>
           <motion.p 
-            className="text-xl text-werket-gray max-w-3xl mx-auto"
+            className="text-lg sm:text-xl text-werket-gray max-w-3xl mx-auto px-4 sm:px-0"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -150,7 +150,7 @@ export default function ServicesSection() {
         </motion.div>
 
         <motion.div 
-          className="grid lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 px-4 sm:px-0"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -166,7 +166,7 @@ export default function ServicesSection() {
                 data-testid={`service-card-${index}`}
               >
                 <motion.div 
-                  className="relative bg-white rounded-3xl p-8 shadow-xl border border-gray-100 overflow-hidden h-full"
+                  className="relative bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 overflow-hidden h-full"
                   style={{ background: service.bgPattern }}
                   whileHover={{ 
                     y: -10,
@@ -176,11 +176,11 @@ export default function ServicesSection() {
                 >
                   {/* Floating Icon */}
                   <motion.div 
-                    className={`w-20 h-20 ${
+                    className={`w-16 h-16 sm:w-20 sm:h-20 ${
                       service.color === 'werket-yellow' 
                         ? 'bg-werket-yellow' 
                         : 'bg-werket-purple'
-                    } rounded-2xl flex items-center justify-center mb-6`}
+                    } rounded-xl sm:rounded-2xl flex items-center justify-center mb-6`}
                     whileHover={{ 
                       rotate: [0, -10, 10, 0],
                       scale: 1.1
@@ -189,7 +189,7 @@ export default function ServicesSection() {
                   >
                     <IconComponent 
                       className={service.color === 'werket-yellow' ? 'text-black' : 'text-white'} 
-                      size={36} 
+                      size={28} 
                     />
                   </motion.div>
                   
@@ -204,15 +204,15 @@ export default function ServicesSection() {
                     {service.subtitle}
                   </motion.span>
                   
-                  <h3 className="text-2xl font-bold mb-4 text-werket-gray group-hover:text-black transition-colors duration-300">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-4 text-werket-gray group-hover:text-black transition-colors duration-300">
                     {service.title}
                   </h3>
                   
-                  <p className="text-werket-gray mb-8 leading-relaxed">
+                  <p className="text-sm sm:text-base text-werket-gray mb-6 sm:mb-8 leading-relaxed">
                     {service.description}
                   </p>
                   
-                  <ul className="space-y-3 mb-8">
+                  <ul className="space-y-2 sm:space-y-3 mb-6 sm:mb-8">
                     {service.features.map((feature, featureIndex) => (
                       <motion.li 
                         key={featureIndex} 
@@ -221,8 +221,8 @@ export default function ServicesSection() {
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.4 + featureIndex * 0.1 }}
                       >
-                        <Check className="text-werket-purple mr-3 flex-shrink-0" size={16} />
-                        <span className="group-hover:text-black transition-colors duration-300">{feature}</span>
+                        <Check className="text-werket-purple mr-3 flex-shrink-0" size={14} />
+                        <span className="text-sm sm:text-base group-hover:text-black transition-colors duration-300">{feature}</span>
                       </motion.li>
                     ))}
                   </ul>
@@ -233,8 +233,8 @@ export default function ServicesSection() {
                     initial={{ x: -20 }}
                     whileHover={{ x: 0 }}
                   >
-                    <span className="text-sm font-semibold text-werket-purple">Learn More</span>
-                    <ArrowRight className="text-werket-purple" size={20} />
+                    <span className="text-xs sm:text-sm font-semibold text-werket-purple">Learn More</span>
+                    <ArrowRight className="text-werket-purple" size={16} />
                   </motion.div>
                 </motion.div>
               </motion.div>
@@ -244,17 +244,17 @@ export default function ServicesSection() {
 
         {/* Bottom CTA */}
         <motion.div 
-          className="text-center mt-20"
+          className="text-center mt-16 sm:mt-20 px-4 sm:px-0"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-werket-gray">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 text-werket-gray">
             Ready to <span className="text-werket-purple">elevate</span> your brand?
           </h3>
           <motion.button
-            className="bg-werket-purple text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-purple-600 transition-all duration-300"
+            className="bg-werket-purple text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-purple-600 transition-all duration-300 w-full sm:w-auto"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             data-testid="button-get-started"
