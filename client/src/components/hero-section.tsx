@@ -1,9 +1,7 @@
-import { ChevronDown, Play } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState } from "react";
 
 export default function HeroSection() {
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -18,54 +16,18 @@ export default function HeroSection() {
     }
   };
 
-  const handleVideoPlay = () => {
-    setIsVideoPlaying(true);
-  };
 
   return (
     <section id="home" className="relative min-h-screen overflow-hidden bg-werket-purple">
-      {/* Video Background */}
+      {/* Background Image */}
       <div className="absolute inset-0">
-        {!isVideoPlaying ? (
-          <div className="relative w-full h-full">
-            {/* Video Thumbnail/Poster */}
-            <img 
-              src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
-              alt="Werket Creative Showreel"
-              className="w-full h-full object-cover"
-            />
-            {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-werket-purple/60"></div>
-            
-            {/* Play Button Overlay */}
-            <motion.div 
-              className="absolute inset-0 flex items-center justify-center"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              <motion.button
-                onClick={handleVideoPlay}
-                className="w-24 h-24 bg-werket-yellow rounded-full flex items-center justify-center text-black hover:bg-yellow-400 transition-all duration-300 group"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                data-testid="button-play-showreel"
-              >
-                <Play size={32} className="ml-1 group-hover:scale-110 transition-transform duration-300" />
-              </motion.button>
-            </motion.div>
-          </div>
-        ) : (
-          <video 
-            className="w-full h-full object-cover"
-            controls
-            autoPlay
-            playsInline
-          >
-            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        )}
+        <img 
+          src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
+          alt="Werket Creative Background"
+          className="w-full h-full object-cover"
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-werket-purple/60"></div>
       </div>
 
       {/* Floating Elements */}
