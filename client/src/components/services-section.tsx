@@ -75,7 +75,7 @@ const cardVariants = {
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-24 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
+    <section id="services" className="py-24 bg-white relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div 
@@ -119,7 +119,7 @@ export default function ServicesSection() {
             transition={{ duration: 1, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            WHAT WE <span className="text-gradient bg-gradient-to-r from-werket-purple to-werket-yellow bg-clip-text text-transparent">DO</span>
+            WHAT WE <span className="text-werket-purple">DO</span>
           </motion.h2>
           <motion.p 
             className="text-xl text-werket-gray max-w-3xl mx-auto"
@@ -159,11 +159,11 @@ export default function ServicesSection() {
                 >
                   {/* Floating Icon */}
                   <motion.div 
-                    className={`w-20 h-20 bg-gradient-to-br ${
+                    className={`w-20 h-20 ${
                       service.color === 'werket-yellow' 
-                        ? 'from-werket-yellow to-yellow-300' 
-                        : 'from-werket-purple to-purple-400'
-                    } rounded-2xl flex items-center justify-center mb-6 shadow-lg`}
+                        ? 'bg-werket-yellow' 
+                        : 'bg-werket-purple'
+                    } rounded-2xl flex items-center justify-center mb-6`}
                     whileHover={{ 
                       rotate: [0, -10, 10, 0],
                       scale: 1.1
@@ -237,11 +237,8 @@ export default function ServicesSection() {
             Ready to <span className="text-werket-purple">elevate</span> your brand?
           </h3>
           <motion.button
-            className="bg-gradient-to-r from-werket-purple to-werket-yellow text-white px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-all duration-300 shadow-xl"
-            whileHover={{ 
-              scale: 1.05,
-              boxShadow: "0 20px 40px rgba(128, 122, 255, 0.3)"
-            }}
+            className="bg-werket-purple text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-purple-600 transition-all duration-300"
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             data-testid="button-get-started"
           >

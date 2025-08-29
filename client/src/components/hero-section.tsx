@@ -23,7 +23,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden bg-black">
+    <section id="home" className="relative min-h-screen overflow-hidden bg-werket-purple">
       {/* Video Background */}
       <div className="absolute inset-0">
         {!isVideoPlaying ? (
@@ -35,7 +35,7 @@ export default function HeroSection() {
               className="w-full h-full object-cover"
             />
             {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-black/40"></div>
+            <div className="absolute inset-0 bg-werket-purple/60"></div>
             
             {/* Play Button Overlay */}
             <motion.div 
@@ -46,7 +46,7 @@ export default function HeroSection() {
             >
               <motion.button
                 onClick={handleVideoPlay}
-                className="w-24 h-24 bg-werket-yellow/90 rounded-full flex items-center justify-center text-black hover:bg-werket-yellow transition-all duration-300 group"
+                className="w-24 h-24 bg-werket-yellow rounded-full flex items-center justify-center text-black hover:bg-yellow-400 transition-all duration-300 group"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 data-testid="button-play-showreel"
@@ -158,8 +158,8 @@ export default function HeroSection() {
             >
               <motion.button
                 onClick={() => scrollToSection("work")}
-                className="bg-werket-yellow text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all duration-300 shadow-2xl"
-                whileHover={{ scale: 1.05, boxShadow: "0 25px 50px rgba(255, 238, 0, 0.3)" }}
+                className="bg-werket-yellow text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 data-testid="button-see-our-work"
               >
@@ -167,7 +167,7 @@ export default function HeroSection() {
               </motion.button>
               <motion.button
                 onClick={() => scrollToSection("contact")}
-                className="border-2 border-werket-purple text-werket-purple bg-werket-purple/10 backdrop-blur-sm px-10 py-4 rounded-full font-bold text-lg hover:bg-werket-purple hover:text-white transition-all duration-300"
+                className="border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-werket-purple transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 data-testid="button-start-project"

@@ -65,7 +65,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-gradient-to-br from-black via-werket-gray to-black text-white relative overflow-hidden">
+    <section id="contact" className="py-24 bg-werket-gray text-white relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-20">
         <motion.div 
@@ -186,7 +186,7 @@ export default function ContactSection() {
               <div className="flex space-x-4">
                 <motion.a 
                   href="#" 
-                  className="w-14 h-14 bg-gradient-to-br from-werket-purple to-purple-600 rounded-2xl flex items-center justify-center text-white shadow-lg"
+                  className="w-14 h-14 bg-werket-purple rounded-2xl flex items-center justify-center text-white"
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
                   data-testid="social-instagram"
@@ -195,7 +195,7 @@ export default function ContactSection() {
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="w-14 h-14 bg-gradient-to-br from-werket-yellow to-yellow-400 rounded-2xl flex items-center justify-center text-black shadow-lg"
+                  className="w-14 h-14 bg-werket-yellow rounded-2xl flex items-center justify-center text-black"
                   whileHover={{ scale: 1.1, rotate: -5 }}
                   whileTap={{ scale: 0.95 }}
                   data-testid="social-linkedin"
@@ -354,7 +354,7 @@ export default function ContactSection() {
                   >
                     <Button 
                       type="submit" 
-                      className="w-full bg-gradient-to-r from-werket-yellow to-yellow-400 text-black py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 group"
+                      className="w-full bg-werket-yellow text-black py-4 rounded-2xl font-bold text-lg hover:bg-yellow-400 transition-all duration-300 group"
                       disabled={contactMutation.isPending}
                       data-testid="button-submit-contact"
                     >

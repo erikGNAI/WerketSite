@@ -68,7 +68,7 @@ export default function StatsSection() {
   }, [hasAnimated]);
 
   return (
-    <section ref={sectionRef} className="py-24 bg-gradient-to-r from-werket-purple via-black to-werket-gray text-white relative overflow-hidden">
+    <section ref={sectionRef} className="py-24 bg-black text-white relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <motion.div 
@@ -138,11 +138,11 @@ export default function StatsSection() {
                 >
                   {/* Floating Icon */}
                   <motion.div 
-                    className={`w-16 h-16 bg-gradient-to-br ${
+                    className={`w-16 h-16 ${
                       stat.color === 'werket-yellow' 
-                        ? 'from-werket-yellow to-yellow-400' 
-                        : 'from-werket-purple to-purple-400'
-                    } rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg`}
+                        ? 'bg-werket-yellow' 
+                        : 'bg-werket-purple'
+                    } rounded-2xl flex items-center justify-center mx-auto mb-6`}
                     animate={{ 
                       rotate: [0, 10, -10, 0],
                       scale: [1, 1.1, 1]
@@ -204,11 +204,8 @@ export default function StatsSection() {
             Ready to become our next <span className="text-werket-yellow font-semibold">success story</span>?
           </p>
           <motion.button
-            className="bg-gradient-to-r from-werket-yellow to-yellow-400 text-black px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all duration-300"
-            whileHover={{ 
-              scale: 1.05,
-              boxShadow: "0 20px 40px rgba(255, 238, 0, 0.3)"
-            }}
+            className="bg-werket-yellow text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all duration-300"
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             Join Our Success Stories

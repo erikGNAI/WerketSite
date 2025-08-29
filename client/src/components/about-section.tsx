@@ -30,7 +30,7 @@ export default function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-24 bg-gradient-to-br from-werket-gray to-black text-white relative overflow-hidden">
+    <section id="about" className="py-24 bg-werket-gray text-white relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <motion.div 
@@ -94,7 +94,7 @@ export default function AboutSection() {
                 data-testid="about-image"
               />
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-werket-purple/40"></div>
               
               {/* Floating Elements */}
               <motion.div 
@@ -159,11 +159,8 @@ export default function AboutSection() {
 
             <motion.button
               onClick={() => scrollToSection("contact")}
-              className="bg-gradient-to-r from-werket-yellow to-yellow-400 text-black px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all duration-300"
-              whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0 20px 40px rgba(255, 238, 0, 0.3)"
-              }}
+              className="bg-werket-yellow text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-testid="button-learn-more"
             >
