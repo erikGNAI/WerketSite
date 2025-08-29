@@ -166,7 +166,7 @@ export default function HeroSection() {
               transition={{ duration: 0.8, delay: 0.8 }}
             >
               Where <span className="text-werket-yellow font-semibold">bold ideas</span> meet 
-              <span className="text-werket-purple font-semibold"> flawless execution</span>
+              <span className="text-white font-semibold"> flawless execution</span>
             </motion.p>
             
             <motion.div 
