@@ -102,7 +102,7 @@ export default function ScrollAnimatedLogo() {
 
   return (
     <motion.div
-      className="w-10 h-10 flex items-center justify-center"
+      className="w-full h-full flex items-center justify-center"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
@@ -111,7 +111,7 @@ export default function ScrollAnimatedLogo() {
         alt="Werket Creative Logo"
         className="w-full h-full object-contain"
         style={{ 
-          filter: 'drop-shadow(0 2px 4px rgba(128, 122, 255, 0.2))',
+          filter: 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3))',
           transition: 'filter 0.2s ease'
         }}
       />

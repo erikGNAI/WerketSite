@@ -1,6 +1,7 @@
 import { ChevronDown, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import ScrollAnimatedLogo from "./ScrollAnimatedLogo";
 
 export default function HeroSection() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -116,6 +117,18 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
+            {/* Animated Logo Centerpiece */}
+            <motion.div 
+              className="flex justify-center mb-12"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, ease: "easeOut" }}
+            >
+              <div className="w-32 h-32 md:w-48 md:h-48">
+                <ScrollAnimatedLogo />
+              </div>
+            </motion.div>
+            
             <motion.h1 
               className="text-6xl md:text-8xl font-black text-white mb-6 leading-none"
               initial={{ opacity: 0, scale: 0.8 }}
