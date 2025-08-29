@@ -246,4 +246,31 @@
     0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
     21%, 62% { transform: translate(2px, -1px); }
   }
+
+  /* Geometric logo-inspired utilities */
+  .text-geometric {
+    letter-spacing: 0.1em;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  
+  .clip-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  
+  .clip-diamond {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  
+  .clip-chevron {
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+  }
+  
+  .clip-angled {
+    clip-path: polygon(0 0, 80% 0, 100% 100%, 20% 100%);
+  }
+
+  .geometric-shadow {
+    filter: drop-shadow(4px 4px 0px var(--werket-purple)) drop-shadow(8px 8px 0px var(--werket-yellow));
+  }
 }

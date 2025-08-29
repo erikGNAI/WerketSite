@@ -34,10 +34,10 @@ export default function AboutSection() {
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <motion.div 
-          className="absolute top-20 left-20 w-40 h-40 bg-werket-yellow rounded-full"
+          className="absolute top-20 left-20 w-32 h-8 bg-werket-yellow/20 transform rotate-12"
           animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.1, 0.3, 0.1]
+            rotate: [12, -12, 12],
+            scaleY: [1, 1.5, 1]
           }}
           transition={{
             duration: 8,
@@ -46,10 +46,11 @@ export default function AboutSection() {
           }}
         />
         <motion.div 
-          className="absolute bottom-20 right-20 w-32 h-32 bg-werket-purple rounded-full"
+          className="absolute bottom-20 right-20 w-24 h-24 bg-werket-purple/20 transform rotate-45"
+          style={{ clipPath: 'polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)' }}
           animate={{
-            y: [0, -30, 0],
-            scale: [1, 1.1, 1]
+            rotate: [45, 225, 45],
+            scale: [1, 1.2, 1]
           }}
           transition={{
             duration: 6,
@@ -68,9 +69,17 @@ export default function AboutSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-5xl md:text-7xl font-black mb-8">
-            WHERE <span className="text-werket-yellow">QUALITY</span><br />
-            MEETS <span className="text-werket-purple">CREATIVITY</span>
+          <h2 className="text-5xl md:text-7xl font-black mb-8 relative">
+            WHERE <span className="text-werket-yellow relative">
+              QUALITY
+              <div className="absolute -top-4 -right-8 w-12 h-4 bg-werket-purple transform skew-x-12"></div>
+            </span><br />
+            MEETS <span className="text-werket-purple relative">
+              CREATIVITY
+              <div className="absolute bottom-0 left-0 w-16 h-3 bg-werket-yellow"></div>
+              <div className="absolute -top-2 right-1/4 w-6 h-6 bg-werket-gray transform rotate-45"></div>
+            </span>
+            <div className="absolute -left-8 top-1/2 w-4 h-20 bg-werket-yellow transform -skew-y-12 -translate-y-1/2"></div>
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
             Two decades of creating <span className="text-werket-yellow font-semibold">unforgettable brand experiences</span> across the globe

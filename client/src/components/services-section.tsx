@@ -76,28 +76,40 @@ const cardVariants = {
 export default function ServicesSection() {
   return (
     <section id="services" className="py-24 bg-white relative overflow-hidden">
-      {/* Background Elements */}
+      {/* Geometric Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div 
-          className="absolute top-20 left-10 w-32 h-32 bg-werket-yellow/5 rounded-full"
+          className="absolute top-20 left-10 w-24 h-8 bg-werket-yellow/20 transform skew-y-12"
           animate={{ 
-            scale: [1, 1.2, 1],
-            rotate: [0, 180, 360]
-          }}
-          transition={{ 
-            duration: 15,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        />
-        <motion.div 
-          className="absolute bottom-20 right-10 w-24 h-24 bg-werket-purple/5 rounded-full"
-          animate={{ 
-            y: [0, -20, 0],
-            x: [0, 10, 0]
+            skewY: [12, -12, 12],
+            scaleX: [1, 1.3, 1]
           }}
           transition={{ 
             duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div 
+          className="absolute bottom-20 right-10 w-16 h-16 bg-werket-purple/20 transform rotate-45"
+          animate={{ 
+            rotate: [45, 225, 45],
+            scale: [1, 1.2, 1]
+          }}
+          transition={{ 
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div 
+          className="absolute top-1/2 right-1/4 w-20 h-3 bg-werket-gray/30"
+          animate={{ 
+            scaleX: [1, 1.5, 1],
+            opacity: [0.3, 0.7, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
             repeat: Infinity,
             ease: "easeInOut"
           }}
@@ -113,13 +125,18 @@ export default function ServicesSection() {
           viewport={{ once: true }}
         >
           <motion.h2 
-            className="text-5xl md:text-7xl font-black mb-6 text-werket-gray"
+            className="text-5xl md:text-7xl font-black mb-6 text-werket-gray relative"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            WHAT WE <span className="text-werket-purple">DO</span>
+            WHAT WE <span className="text-werket-purple relative">
+              DO
+              <div className="absolute -top-2 -right-6 w-8 h-8 bg-werket-yellow transform rotate-45"></div>
+              <div className="absolute bottom-0 left-1/2 w-12 h-2 bg-werket-purple transform -translate-x-1/2"></div>
+            </span>
+            <div className="absolute -left-4 top-1/2 w-6 h-16 bg-werket-gray transform -skew-x-12 -translate-y-1/2"></div>
           </motion.h2>
           <motion.p 
             className="text-xl text-werket-gray max-w-3xl mx-auto"

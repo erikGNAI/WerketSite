@@ -70,38 +70,51 @@ export default function HeroSection() {
 
       {/* Floating Elements */}
       <div className="absolute inset-0 pointer-events-none">
+        {/* Geometric floating elements inspired by logo */}
         <motion.div 
-          className="absolute top-20 left-10 w-4 h-4 bg-werket-yellow rounded-full"
+          className="absolute top-20 left-10 w-8 h-8 bg-werket-yellow transform rotate-45"
           animate={{ 
-            y: [0, -20, 0],
-            opacity: [0.5, 1, 0.5]
+            rotate: [45, 225, 45],
+            scale: [1, 1.2, 1]
           }}
           transition={{ 
-            duration: 3,
+            duration: 6,
             repeat: Infinity,
             ease: "easeInOut"
           }}
         />
         <motion.div 
-          className="absolute top-40 right-20 w-6 h-6 border-2 border-werket-purple"
+          className="absolute top-40 right-20 w-12 h-4 bg-werket-purple transform skew-x-12"
           animate={{ 
-            rotate: [0, 180, 360],
-            scale: [1, 1.2, 1]
+            skewX: [12, -12, 12],
+            y: [0, -10, 0]
           }}
           transition={{ 
             duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div 
+          className="absolute bottom-32 left-1/4 w-6 h-6 bg-werket-gray"
+          style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
+          animate={{ 
+            rotate: [0, 120, 240, 360]
+          }}
+          transition={{ 
+            duration: 8,
             repeat: Infinity,
             ease: "linear"
           }}
         />
         <motion.div 
-          className="absolute bottom-32 left-1/4 w-3 h-3 bg-werket-purple rounded-full"
+          className="absolute top-1/2 left-20 w-16 h-2 bg-werket-yellow"
           animate={{ 
-            x: [0, 15, 0],
-            y: [0, -15, 0]
+            scaleX: [1, 1.5, 1],
+            opacity: [0.7, 1, 0.7]
           }}
           transition={{ 
-            duration: 5,
+            duration: 3,
             repeat: Infinity,
             ease: "easeInOut"
           }}
@@ -117,26 +130,32 @@ export default function HeroSection() {
             transition={{ duration: 1, delay: 0.2 }}
           >
             <motion.h1 
-              className="text-6xl md:text-8xl font-black text-white mb-6 leading-none"
+              className="text-6xl md:text-8xl font-black text-white mb-6 leading-none relative"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
             >
               <motion.span 
-                className="block text-werket-yellow"
+                className="block text-werket-yellow relative"
                 initial={{ x: -50, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
                 WERKET
+                {/* Geometric cut-out shapes */}
+                <div className="absolute -top-4 -right-4 w-8 h-8 bg-werket-purple transform rotate-45"></div>
+                <div className="absolute top-1/2 -left-6 w-4 h-12 bg-werket-yellow transform -skew-x-12"></div>
               </motion.span>
               <motion.span 
-                className="block"
+                className="block relative"
                 initial={{ x: 50, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
                 CREATIVE
+                {/* More geometric elements */}
+                <div className="absolute top-0 right-0 w-6 h-6 bg-werket-gray transform rotate-12"></div>
+                <div className="absolute -bottom-2 left-1/4 w-12 h-3 bg-werket-purple"></div>
               </motion.span>
             </motion.h1>
             
