@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
+import showreelVideo from "@assets/Showreel V2_1758180594907.mp4";
 
 export default function HeroSection() {
 
@@ -19,15 +20,19 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="relative min-h-screen overflow-hidden bg-black">
-      {/* Background Image */}
+      {/* Background Video */}
       <div className="absolute inset-0">
-        <img 
-          src="https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
-          alt="Werket Creative Background"
+        <video 
+          src={showreelVideo}
           className="w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          data-testid="hero-showreel-video"
         />
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
       {/* Floating Elements */}
