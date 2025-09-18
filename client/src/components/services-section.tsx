@@ -13,8 +13,7 @@ const services = [
       "Visual Guidelines", 
       "Brand Collateral"
     ],
-    color: "werket-purple",
-    bgPattern: "radial-gradient(circle at 20% 80%, rgba(128, 122, 255, 0.1) 0%, transparent 50%)"
+    color: "werket-purple"
   },
   {
     icon: Video,
@@ -27,8 +26,7 @@ const services = [
       "Graphic Design",
       "Multi-site Campaigns"
     ],
-    color: "werket-yellow",
-    bgPattern: "radial-gradient(circle at 80% 20%, rgba(255, 238, 0, 0.1) 0%, transparent 50%)"
+    color: "werket-yellow"
   },
   {
     icon: Rocket,
@@ -41,8 +39,7 @@ const services = [
       "Project Management",
       "Performance Tracking"
     ],
-    color: "werket-purple",
-    bgPattern: "radial-gradient(circle at 50% 50%, rgba(128, 122, 255, 0.1) 0%, transparent 50%)"
+    color: "werket-purple"
   }
 ];
 
@@ -167,7 +164,6 @@ export default function ServicesSection() {
               >
                 <motion.div 
                   className="relative bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 overflow-hidden h-full"
-                  style={{ background: service.bgPattern }}
                   whileHover={{ 
                     y: -10,
                     boxShadow: "0 25px 50px rgba(0, 0, 0, 0.1)"

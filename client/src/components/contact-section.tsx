@@ -65,7 +65,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-werket-gray text-white relative overflow-hidden">
+    <section id="contact" className="py-24 bg-black text-white relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-20">
         <motion.div 
@@ -322,7 +322,7 @@ export default function ContactSection() {
                               <SelectValue placeholder="Select a service" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-werket-gray border-werket-purple/30">
+                          <SelectContent className="bg-black border-werket-purple/30">
                             <SelectItem value="branding" className="text-white hover:bg-werket-purple/20">Creative Branding</SelectItem>
                             <SelectItem value="production" className="text-white hover:bg-werket-purple/20">Content Production</SelectItem>
                             <SelectItem value="campaigns" className="text-white hover:bg-werket-purple/20">Integrated Campaigns</SelectItem>

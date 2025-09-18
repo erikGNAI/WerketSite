@@ -30,7 +30,7 @@ export default function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-24 bg-werket-gray text-white relative overflow-hidden">
+    <section id="about" className="py-24 bg-white text-black relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <motion.div 
@@ -81,7 +81,7 @@ export default function AboutSection() {
             </span>
             <div className="absolute -left-8 top-1/2 w-4 h-20 bg-werket-yellow transform -skew-y-12 -translate-y-1/2"></div>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4 sm:px-0">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
             Two decades of creating <span className="text-werket-yellow font-semibold">unforgettable brand experiences</span> across the globe
           </p>
         </motion.div>
@@ -103,7 +103,7 @@ export default function AboutSection() {
                 data-testid="about-image"
               />
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-werket-purple/40"></div>
+              <div className="absolute inset-0 bg-black/40"></div>
               
               {/* Floating Elements */}
               <motion.div 
@@ -124,7 +124,7 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <motion.p 
-              className="text-base sm:text-lg text-gray-300 mb-6 leading-relaxed"
+              className="text-base sm:text-lg text-gray-600 mb-6 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
@@ -133,7 +133,7 @@ export default function AboutSection() {
             </motion.p>
             
             <motion.p 
-              className="text-lg text-gray-300 mb-12 leading-relaxed"
+              className="text-lg text-gray-600 mb-12 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
@@ -148,7 +148,7 @@ export default function AboutSection() {
                 return (
                   <motion.div 
                     key={index}
-                    className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
+                    className="text-center p-6 bg-gray-50 backdrop-blur-sm rounded-2xl border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
                     data-testid={`value-${index}`}
                     initial={{ opacity: 0, y: 20, scale: 0.9 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -159,8 +159,8 @@ export default function AboutSection() {
                     }}
                   >
                     <IconComponent className="text-werket-yellow mx-auto mb-3" size={36} />
-                    <h4 className="font-bold text-white mb-1">{value.label}</h4>
-                    <p className="text-sm text-gray-400">{value.description}</p>
+                    <h4 className="font-bold text-black mb-1">{value.label}</h4>
+                    <p className="text-sm text-gray-600">{value.description}</p>
                   </motion.div>
                 );
               })}
@@ -191,7 +191,7 @@ export default function AboutSection() {
             return (
               <motion.div 
                 key={index}
-                className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-werket-purple/20"
+                className="text-center p-6 bg-gray-50 backdrop-blur-sm rounded-2xl border border-werket-purple/20"
                 whileHover={{ 
                   scale: 1.05,
                   borderColor: "rgba(255, 238, 0, 0.4)"
@@ -202,7 +202,7 @@ export default function AboutSection() {
               >
                 <IconComponent className="text-werket-yellow mx-auto mb-4" size={32} />
                 <div className="text-3xl font-black text-werket-yellow mb-2">{stat.number}</div>
-                <p className="text-gray-300 font-medium">{stat.label}</p>
+                <p className="text-gray-600 font-medium">{stat.label}</p>
               </motion.div>
             );
           })}

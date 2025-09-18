@@ -98,16 +98,7 @@
 }
 
 @layer utilities {
-  .hero-gradient {
-    background: linear-gradient(135deg, var(--werket-purple) 0%, var(--werket-gray) 100%);
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, var(--werket-purple), var(--werket-yellow));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  /* Removed gradient classes - using solid colors only */
 
   .hover-lift {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -173,41 +164,14 @@
   }
 
   .creative-border {
-    position: relative;
-    background: linear-gradient(45deg, transparent, rgba(128, 122, 255, 0.1), transparent);
-    border: 1px solid transparent;
-    background-clip: padding-box;
-  }
-
-  .creative-border:before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0; bottom: 0; left: 0;
-    z-index: -1;
-    margin: -1px;
-    border-radius: inherit;
-    background: linear-gradient(45deg, var(--werket-purple), var(--werket-yellow), var(--werket-purple));
+    border: 2px solid var(--werket-purple);
   }
 
   .text-glow {
     text-shadow: 0 0 20px rgba(255, 238, 0, 0.5);
   }
 
-  .bg-creative-gradient {
-    background: linear-gradient(45deg, 
-      rgba(128, 122, 255, 0.1) 0%, 
-      rgba(255, 238, 0, 0.1) 25%, 
-      rgba(128, 122, 255, 0.1) 50%, 
-      rgba(255, 238, 0, 0.1) 75%, 
-      rgba(128, 122, 255, 0.1) 100%);
-    background-size: 200% 200%;
-    animation: gradient-shift 4s ease-in-out infinite;
-  }
-
-  @keyframes gradient-shift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+  /* Removed gradient background - using solid colors only */
 
   .glitch-text {
     position: relative;

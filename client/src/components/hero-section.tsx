@@ -18,7 +18,7 @@ export default function HeroSection() {
 
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden bg-werket-purple">
+    <section id="home" className="relative min-h-screen overflow-hidden bg-black">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img 
@@ -27,7 +27,7 @@ export default function HeroSection() {
           className="w-full h-full object-cover"
         />
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-werket-purple/60"></div>
+        <div className="absolute inset-0 bg-black/60"></div>
       </div>
 
       {/* Floating Elements */}
