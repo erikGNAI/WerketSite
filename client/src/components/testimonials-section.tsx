@@ -42,7 +42,7 @@ export default function TestimonialsSection() {
               data-testid={`testimonial-${index}`}
             >
               <div className="flex items-center mb-4">
-                <div className="flex text-werket-yellow">
+                <div className="flex text-werket-purple">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} size={16} fill="currentColor" />
                   ))}
