@@ -1,8 +1,18 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState, useRef } from "react";
 import showreelVideo from "@assets/Showreel V2_1758180594907.mp4";
 
 export default function HeroSection() {
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(!isMuted);
+    }
+  };
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -122,6 +132,7 @@ export default function HeroSection() {
             >
               <div className="relative aspect-video w-full overflow-hidden rounded-lg border-4 border-werket-purple shadow-2xl">
                 <video 
+                  ref={videoRef}
                   src={showreelVideo}
                   className="w-full h-full object-cover"
                   autoPlay
@@ -130,6 +141,18 @@ export default function HeroSection() {
                   playsInline
                   data-testid="hero-showreel-video"
                 />
+                
+                {/* Sound Toggle Button */}
+                <motion.button
+                  onClick={toggleMute}
+                  className="absolute bottom-4 right-4 w-12 h-12 bg-werket-purple/90 hover:bg-werket-yellow hover:text-black text-white rounded-full flex items-center justify-center backdrop-blur-sm transition-all duration-300 shadow-lg"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  data-testid="video-sound-toggle"
+                  aria-label={isMuted ? "Unmute video" : "Mute video"}
+                >
+                  {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                </motion.button>
               </div>
             </motion.div>
             
