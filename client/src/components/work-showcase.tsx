@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Zap, Camera, Video } from "lucide-react";
 import qcdImage from "@assets/Screenshot 2025-10-01 at 15.52.55_1759304343590.png";
-import loobcoImage from "@assets/Screenshot 2025-10-01 at 17.40.42_1759304503213.png";
+import loobcoImage from "@assets/Screenshot 2025-10-01 at 18.07.20_1759306063292.png";
 import guardianNetImage from "@assets/Screenshot 2025-10-01 at 17.42.57_1759304620708.png";
 
 const projects = [
