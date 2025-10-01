@@ -29,54 +29,6 @@ const projects = [
     description: "Childcare AI Safety and Compliance",
     tags: ["Branding", "Web Design"],
     color: "werket-purple"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
-    title: "Tech Startup Rebrand",
-    category: "BRANDING",
-    description: "Complete visual identity transformation",
-    tags: ["Logo Design", "Brand Guidelines", "Digital Assets"],
-    color: "werket-purple"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
-    title: "Product Photography",
-    category: "PRODUCTION",
-    description: "High-impact commercial imagery",
-    tags: ["Product Shoots", "Lifestyle", "E-commerce"],
-    color: "werket-yellow"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
-    title: "Hospitality Campaign",
-    category: "INTEGRATED",
-    description: "Multi-channel brand experience",
-    tags: ["Campaign Strategy", "Content Creation", "Digital Marketing"],
-    color: "werket-purple"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
-    title: "Brand Storytelling",
-    category: "VIDEO",
-    description: "Cinematic brand narratives",
-    tags: ["Video Production", "Motion Graphics", "Sound Design"],
-    color: "werket-yellow"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
-    title: "Restaurant Chain Identity",
-    category: "BRANDING",
-    description: "Cohesive brand ecosystem",
-    tags: ["Visual Identity", "Packaging", "Interior Graphics"],
-    color: "werket-purple"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
-    title: "Fashion Content Series",
-    category: "PRODUCTION",
-    description: "Editorial and commercial content",
-    tags: ["Fashion Photography", "Social Content", "Art Direction"],
-    color: "werket-yellow"
   }
 ];
 
