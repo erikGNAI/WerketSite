@@ -14,7 +14,7 @@ const stats: StatItem[] = [
   { value: 20, label: "Years of Innovation", suffix: "+", icon: Zap, color: "werket-yellow" },
   { value: 200, label: "Projects Delivered", suffix: "+", icon: Trophy, color: "werket-purple" },
   { value: 6, label: "Countries Conquered", icon: Globe, color: "werket-yellow" },
-  { value: 150, label: "Brands Transformed", suffix: "+", icon: Users, color: "werket-purple" },
+  { value: 27, label: "Brands Transformed", icon: Users, color: "werket-purple" },
 ];
 
 export default function StatsSection() {
