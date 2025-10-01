@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Zap, Camera, Video } from "lucide-react";
 import qcdImage from "@assets/Screenshot 2025-10-01 at 15.52.55_1759304343590.png";
 import loobcoImage from "@assets/Screenshot 2025-10-01 at 17.40.42_1759304503213.png";
+import guardianNetImage from "@assets/Screenshot 2025-10-01 at 17.42.57_1759304620708.png";
 
 const projects = [
   {
@@ -19,6 +20,14 @@ const projects = [
     category: "INTEGRATED",
     description: "RAW. REAL. READY. - Coconut Oil Personal Lubricant",
     tags: ["Product Photography", "Web Design", "Video", "Packaging"],
+    color: "werket-purple"
+  },
+  {
+    image: guardianNetImage,
+    title: "GuardianNet",
+    category: "BRANDING",
+    description: "Childcare AI Safety and Compliance",
+    tags: ["Branding", "Web Design"],
     color: "werket-purple"
   },
   {
