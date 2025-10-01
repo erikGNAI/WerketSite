@@ -20,21 +20,6 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="relative min-h-screen overflow-hidden bg-black">
-      {/* Background Video */}
-      <div className="absolute inset-0">
-        <video 
-          src={showreelVideo}
-          className="w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          data-testid="hero-showreel-video"
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/40"></div>
-      </div>
-
       {/* Floating Elements */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Geometric floating elements inspired by logo */}
@@ -88,16 +73,18 @@ export default function HeroSection() {
         />
       </div>
       
-      {/* Content Overlay */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-5xl mx-auto">
+      {/* Content */}
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+        <div className="text-center max-w-6xl mx-auto w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
+            className="flex flex-col items-center"
           >
+            {/* Title Above Video */}
             <motion.h1 
-              className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-6 leading-none relative"
+              className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-8 sm:mb-12 leading-none relative"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -126,6 +113,27 @@ export default function HeroSection() {
               </motion.span>
             </motion.h1>
             
+            {/* Video Frame */}
+            <motion.div
+              className="w-full max-w-4xl mb-8 sm:mb-12"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 0.6 }}
+            >
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg border-4 border-werket-yellow shadow-2xl">
+                <video 
+                  src={showreelVideo}
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  data-testid="hero-showreel-video"
+                />
+              </div>
+            </motion.div>
+            
+            {/* Tagline Below Video */}
             <motion.p 
               className="text-lg sm:text-xl md:text-2xl text-gray-200 mb-8 sm:mb-12 max-w-2xl mx-auto font-light px-4 sm:px-0"
               initial={{ opacity: 0, y: 20 }}
@@ -136,6 +144,7 @@ export default function HeroSection() {
               <span className="text-white font-semibold"> flawless execution</span>
             </motion.p>
             
+            {/* Buttons */}
             <motion.div 
               className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center px-4 sm:px-0"
               initial={{ opacity: 0, y: 20 }}
