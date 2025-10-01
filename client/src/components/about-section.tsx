@@ -1,5 +1,7 @@
 import { Lightbulb, Handshake, Eye, BookOpen, Globe, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import { useRef, useEffect } from "react";
+import werketVideo from "@assets/Werket Productions_1759304902215.mov";
 
 const values = [
   { icon: Lightbulb, label: "Innovation", description: "Cutting-edge creative solutions" },
@@ -16,6 +18,32 @@ const stats = [
 ];
 
 export default function AboutSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            videoElement.play().catch((error) => {
+              console.log("Video autoplay prevented:", error);
+            });
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(videoElement);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -96,11 +124,14 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <div className="relative overflow-hidden rounded-3xl">
-              <img 
-                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-                alt="Creative team collaboration" 
+              <video 
+                ref={videoRef}
+                src={werketVideo}
                 className="w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-110"
-                data-testid="about-image"
+                data-testid="about-video"
+                loop
+                muted
+                playsInline
               />
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-black/40"></div>
