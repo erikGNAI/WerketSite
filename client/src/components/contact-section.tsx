@@ -1,10 +1,7 @@
 import { MapPin, Mail, Phone, Instagram, Linkedin, Send, Sparkles } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertContactInquirySchema } from "@shared/schema";
-import type { InsertContactInquiry } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -12,12 +9,26 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useState } from "react";
+
+const contactFormSchema = z.object({
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  email: z.string().email("Invalid email address"),
+  company: z.string().optional(),
+  service: z.string().optional(),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+  botcheck: z.string().optional(),
+});
+
+type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export default function ContactSection() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
-  const form = useForm<InsertContactInquiry>({
-    resolver: zodResolver(insertContactInquirySchema),
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -25,43 +36,63 @@ export default function ContactSection() {
       company: "",
       service: "",
       message: "",
+      botcheck: "",
     },
   });
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: InsertContactInquiry) => {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to send message');
-      }
-
-      return response.json();
-    },
-    onSuccess: () => {
+  const onSubmit = async (data: ContactFormData) => {
+    // Spam protection - if honeypot field is filled, reject silently
+    if (data.botcheck) {
       toast({
         title: "Message sent!",
         description: "We'll get back to you soon.",
       });
       form.reset();
-    },
-    onError: () => {
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    try {
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'e3f6d3c8-8b5a-4d1c-9e2f-7a4b6c8d9e0f';
+      
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Contact from ${data.firstName} ${data.lastName}`,
+          from_name: `${data.firstName} ${data.lastName}`,
+          email: data.email,
+          reply_to: data.email,
+          company: data.company || 'Not provided',
+          service: data.service || 'Not specified',
+          message: data.message,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        toast({
+          title: "Message sent!",
+          description: "We'll get back to you soon.",
+        });
+        form.reset();
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
       toast({
         title: "Error",
         description: "Failed to send message. Please try again.",
         variant: "destructive",
       });
-    },
-  });
-
-  const onSubmit = (data: InsertContactInquiry) => {
-    contactMutation.mutate(data);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -354,6 +385,19 @@ export default function ContactSection() {
                     )}
                   />
 
+                  {/* Honeypot field for spam protection - hidden from users */}
+                  <FormField
+                    control={form.control}
+                    name="botcheck"
+                    render={({ field }) => (
+                      <FormItem className="hidden">
+                        <FormControl>
+                          <Input {...field} tabIndex={-1} autoComplete="off" />
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
+
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -362,7 +406,7 @@ export default function ContactSection() {
                     <Button 
                       type="submit" 
                       className="w-full bg-werket-yellow text-black py-4 rounded-2xl font-bold text-lg hover:bg-yellow-400 transition-all duration-300 group"
-                      disabled={contactMutation.isPending}
+                      disabled={isSubmitting}
                       data-testid="button-submit-contact"
                     >
                       <motion.div 
@@ -370,7 +414,7 @@ export default function ContactSection() {
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                       >
-                        {contactMutation.isPending ? "Sending..." : (
+                        {isSubmitting ? "Sending..." : (
                           <>
                             <Send className="mr-2 group-hover:translate-x-1 transition-transform duration-300" size={20} />
                             Send Message
