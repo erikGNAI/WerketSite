@@ -1,4 +1,4 @@
-import { MapPin, Mail, Phone, Instagram, Linkedin, Send, Sparkles } from "lucide-react";
+import { MapPin, Instagram, Linkedin, Send, Sparkles, Globe } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -159,12 +159,12 @@ export default function ContactSection() {
           >
             <div className="space-y-6 sm:space-y-8 mb-8 sm:mb-12">
               <motion.div 
-                className="flex items-center group"
+                className="flex items-start group"
                 whileHover={{ x: 10 }}
                 transition={{ duration: 0.3 }}
               >
                 <motion.div 
-                  className="w-16 h-16 bg-werket-purple/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-purple/30"
+                  className="w-16 h-16 bg-werket-purple/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-purple/30 flex-shrink-0"
                   whileHover={{ 
                     backgroundColor: "rgba(128, 122, 255, 0.3)",
                     scale: 1.1
@@ -173,48 +173,31 @@ export default function ContactSection() {
                   <MapPin className="text-werket-purple" size={24} />
                 </motion.div>
                 <div>
-                  <p className="font-bold text-werket-purple mb-1">Location</p>
+                  <p className="font-bold text-werket-purple mb-1">Studio Location</p>
+                  <p className="text-werket-gray">54 Wellington Street</p>
+                  <p className="text-werket-gray">Collingwood 3066</p>
                   <p className="text-werket-gray">Melbourne, Australia</p>
                 </div>
               </motion.div>
 
               <motion.div 
-                className="flex items-center group"
+                className="flex items-start group"
                 whileHover={{ x: 10 }}
                 transition={{ duration: 0.3 }}
               >
                 <motion.div 
-                  className="w-16 h-16 bg-werket-yellow/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-yellow/30"
+                  className="w-16 h-16 bg-werket-yellow/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-yellow/30 flex-shrink-0"
                   whileHover={{ 
                     backgroundColor: "rgba(255, 238, 0, 0.3)",
                     scale: 1.1
                   }}
                 >
-                  <Mail className="text-werket-yellow" size={24} />
+                  <Globe className="text-werket-yellow" size={24} />
                 </motion.div>
                 <div>
-                  <p className="font-bold text-werket-purple mb-1">Email</p>
-                  <p className="text-werket-gray">hello@werket.com.au</p>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                className="flex items-center group"
-                whileHover={{ x: 10 }}
-                transition={{ duration: 0.3 }}
-              >
-                <motion.div 
-                  className="w-16 h-16 bg-werket-purple/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-purple/30"
-                  whileHover={{ 
-                    backgroundColor: "rgba(128, 122, 255, 0.3)",
-                    scale: 1.1
-                  }}
-                >
-                  <Phone className="text-werket-purple" size={24} />
-                </motion.div>
-                <div>
-                  <p className="font-bold text-werket-purple mb-1">Phone</p>
-                  <p className="text-werket-gray">+61 3 1234 5678</p>
+                  <p className="font-bold text-werket-purple mb-1">Service Area</p>
+                  <p className="text-werket-gray">Australia Wide & International</p>
+                  <p className="text-sm text-werket-gray mt-2 italic">We work with clients across Australia and around the globe</p>
                 </div>
               </motion.div>
             </div>
