@@ -108,7 +108,7 @@ export default function WorkShowcase() {
   };
 
   return (
-    <section id="work" className="py-24 bg-black text-white overflow-hidden">
+    <section id="work" className="py-24 bg-white text-black overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div 
@@ -118,10 +118,10 @@ export default function WorkShowcase() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-5xl md:text-7xl font-black mb-8">
-            OUR <span className="text-werket-yellow">WERK</span>
+          <h2 className="text-5xl md:text-7xl font-black mb-8 text-werket-purple">
+            OUR <span className="text-werket-yellow bg-black px-4 py-2 relative inline-block">WERK</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-xl text-werket-gray max-w-3xl mx-auto">
             Bold visuals that don't just look good—they <span className="text-werket-purple font-semibold">perform</span>
           </p>
         </motion.div>
@@ -145,7 +145,7 @@ export default function WorkShowcase() {
               >
                 <IconComponent className="text-werket-yellow mx-auto mb-4" size={48} />
                 <h3 className="text-lg font-bold mb-2 text-werket-yellow">{point.title}</h3>
-                <p className="text-gray-300">{point.description}</p>
+                <p className="text-werket-gray">{point.description}</p>
               </motion.div>
             );
           })}
@@ -173,8 +173,8 @@ export default function WorkShowcase() {
                   className="w-full h-full object-cover"
                 />
                 
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                {/* Semi-transparent Overlay for Text Readability */}
+                <div className="absolute inset-0 bg-black/40"></div>
                 
                 {/* Content Overlay */}
                 <motion.div 
@@ -197,7 +197,7 @@ export default function WorkShowcase() {
                       {projects[currentIndex].title}
                     </h3>
                     
-                    <p className="text-xl text-gray-200 mb-6">
+                    <p className="text-xl text-white/90 mb-6">
                       {projects[currentIndex].description}
                     </p>
                     
@@ -205,7 +205,7 @@ export default function WorkShowcase() {
                       {projects[currentIndex].tags.map((tag, tagIndex) => (
                         <span 
                           key={tagIndex}
-                          className="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-sm text-gray-200"
+                          className="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-sm text-white/90"
                         >
                           {tag}
                         </span>
@@ -259,8 +259,8 @@ export default function WorkShowcase() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white">
-            Ready to create something <span className="text-werket-yellow">extraordinary</span>?
+          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-werket-purple">
+            Ready to create something <span className="text-werket-yellow bg-black px-2 py-1 relative inline-block">extraordinary</span>?
           </h3>
           <motion.button
             onClick={() => scrollToSection("contact")}

@@ -122,7 +122,7 @@ export default function ServicesSection() {
           viewport={{ once: true }}
         >
           <motion.h2 
-            className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 text-werket-gray relative"
+            className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 text-werket-purple relative"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
@@ -200,7 +200,7 @@ export default function ServicesSection() {
                     {service.subtitle}
                   </motion.span>
                   
-                  <h3 className="text-xl sm:text-2xl font-bold mb-4 text-werket-gray group-hover:text-black transition-colors duration-300">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-4 text-werket-purple group-hover:text-black transition-colors duration-300">
                     {service.title}
                   </h3>
                   
@@ -246,7 +246,7 @@ export default function ServicesSection() {
           transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 text-werket-gray">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 text-werket-purple">
             Ready to <span className="text-werket-purple">elevate</span> your brand?
           </h3>
           <motion.button

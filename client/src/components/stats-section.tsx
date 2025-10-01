@@ -68,7 +68,7 @@ export default function StatsSection() {
   }, [hasAnimated]);
 
   return (
-    <section ref={sectionRef} className="py-24 bg-black text-white relative overflow-hidden">
+    <section ref={sectionRef} className="py-24 bg-white text-black relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <motion.div 
@@ -105,10 +105,10 @@ export default function StatsSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-6xl font-black mb-6">
-            NUMBERS THAT <span className="text-werket-yellow">SPEAK</span>
+          <h2 className="text-4xl md:text-6xl font-black mb-6 text-werket-purple">
+            NUMBERS THAT <span className="text-werket-yellow bg-black px-4 py-2 relative inline-block">SPEAK</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+          <p className="text-xl text-werket-gray max-w-2xl mx-auto">
             Two decades of creative excellence, measured in impact
           </p>
         </motion.div>
@@ -130,10 +130,10 @@ export default function StatsSection() {
                 viewport={{ once: true }}
               >
                 <motion.div 
-                  className="relative bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
+                  className="relative bg-gray-50 backdrop-blur-sm rounded-3xl p-8 border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
                   whileHover={{ 
                     scale: 1.05,
-                    backgroundColor: "rgba(255, 255, 255, 0.1)"
+                    backgroundColor: "rgba(128, 122, 255, 0.05)"
                   }}
                 >
                   {/* Floating Icon */}
@@ -176,16 +176,9 @@ export default function StatsSection() {
                     {animatedValues[index]}{stat.suffix || ''}
                   </motion.div>
                   
-                  <p className="text-gray-300 font-bold text-lg leading-tight">
+                  <p className="text-werket-gray font-bold text-lg leading-tight">
                     {stat.label}
                   </p>
-
-                  {/* Glow Effect */}
-                  <div className={`absolute inset-0 rounded-3xl bg-gradient-to-r ${
-                    stat.color === 'werket-yellow' 
-                      ? 'from-werket-yellow/5 to-transparent' 
-                      : 'from-werket-purple/5 to-transparent'
-                  } opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
                 </motion.div>
               </motion.div>
             );
@@ -200,11 +193,11 @@ export default function StatsSection() {
           transition={{ duration: 0.8, delay: 0.8 }}
           viewport={{ once: true }}
         >
-          <p className="text-xl text-gray-300 mb-6">
-            Ready to become our next <span className="text-werket-yellow font-semibold">success story</span>?
+          <p className="text-xl text-werket-gray mb-6">
+            Ready to become our next <span className="text-werket-yellow bg-black px-2 py-1 relative inline-block font-semibold">success story</span>?
           </p>
           <motion.button
-            className="bg-werket-yellow text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all duration-300"
+            className="bg-werket-purple text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-werket-yellow hover:text-black transition-all duration-300"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

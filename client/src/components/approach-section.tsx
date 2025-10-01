@@ -20,11 +20,11 @@ const approaches = [
 
 export default function ApproachSection() {
   return (
-    <section className="py-24 bg-black text-white">
+    <section className="py-24 bg-white text-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 scroll-reveal">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Our Approach</h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-werket-purple">Our Approach</h2>
+          <p className="text-xl text-werket-gray max-w-3xl mx-auto">
             Collaborative process working closely with clients to shape vision through scalable teams and measurable impact.
           </p>
         </div>
@@ -39,10 +39,10 @@ export default function ApproachSection() {
                 data-testid={`approach-${index}`}
               >
                 <div className="w-20 h-20 bg-werket-yellow rounded-full flex items-center justify-center mx-auto mb-6">
-                  <IconComponent className="text-werket-gray" size={48} />
+                  <IconComponent className="text-black" size={48} />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">{approach.title}</h3>
-                <p className="text-gray-300 leading-relaxed">
+                <h3 className="text-2xl font-bold mb-4 text-werket-purple">{approach.title}</h3>
+                <p className="text-werket-gray leading-relaxed">
                   {approach.description}
                 </p>
               </div>

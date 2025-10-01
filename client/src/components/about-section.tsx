@@ -69,7 +69,7 @@ export default function AboutSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 relative">
+          <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 relative text-werket-purple">
             WHERE <span className="text-werket-yellow bg-black px-4 py-2 relative inline-block">
               QUALITY
               <div className="absolute -top-4 -right-8 w-12 h-4 bg-werket-purple transform skew-x-12"></div>
