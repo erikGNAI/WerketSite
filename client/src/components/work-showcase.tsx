@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Zap, Camera, Video } from "lucide-react";
-import qcdImage from "@assets/Screenshot 2025-10-01 at 15.54.03_1759302907322.png";
+import qcdImage from "@assets/02Pre-pro-commercial_2265_1759303862603.jpg";
 
 const projects = [
   {
