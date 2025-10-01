@@ -1,6 +1,6 @@
 # Overview
 
-Werket Creative Agency is a full-stack web application built for a Melbourne-based creative agency specializing in branding, marketing, and visual media production. The application serves as a company portfolio and contact platform, featuring a modern single-page design with sections for services, work showcase, about information, testimonials, and contact forms. The system handles contact inquiries through a REST API and stores them for business management.
+Werket Creative Agency is a static website built for a Melbourne-based creative agency specializing in branding, marketing, and visual media production. The application serves as a company portfolio and contact platform, featuring a modern single-page design with sections for services, work showcase, about information, testimonials, and contact forms. Contact inquiries are handled through Web3Forms service for simple, reliable email delivery without backend infrastructure.
 
 # User Preferences
 
@@ -16,36 +16,25 @@ Preferred communication style: Simple, everyday language.
 - **Form Handling**: React Hook Form with Zod validation for type-safe form management
 - **Styling**: Tailwind CSS with custom CSS variables for brand colors (Purple: #807aff, Yellow: #ffee00, Gray: #686868)
 
-## Backend Architecture  
-- **Runtime**: Node.js with Express.js server framework
-- **API Design**: RESTful API with JSON responses
-- **Database ORM**: Drizzle ORM for type-safe database operations
-- **Validation**: Zod schemas for request/response validation shared between client and server
-- **Development Storage**: In-memory storage implementation for development (MemStorage class)
-- **Production Storage**: PostgreSQL database with connection pooling via Neon Database serverless driver
+## Static Deployment Architecture
+- **Deployment Type**: Static HTML/CSS/JS site hosted from dist/public folder
+- **Build Process**: Vite builds React app to optimized static assets
+- **Contact Form**: Web3Forms service handles form submissions via POST to https://api.web3forms.com/submit
+- **Environment Variables**: VITE_WEB3FORMS_ACCESS_KEY required for contact form functionality
+- **Spam Protection**: Honeypot field (botcheck) included for basic spam filtering
+- **Email Delivery**: Uses reply_to field for improved email deliverability
 
-## Data Storage Solutions
-- **Database**: PostgreSQL configured for production via Drizzle Kit
-- **Schema Management**: Shared TypeScript schemas between client and server using Drizzle-Zod integration
-- **Tables**: Users table for authentication and contact_inquiries table for form submissions
-- **Development Mode**: In-memory storage for rapid development and testing
-
-## Authentication & Authorization
-- **Current State**: Basic user schema defined but authentication not yet implemented
-- **Prepared Infrastructure**: User table with username/password fields ready for future auth implementation
-- **Session Management**: Express session setup prepared with connect-pg-simple for PostgreSQL session store
-
-## API Endpoints
-- `POST /api/contact` - Submit contact inquiry forms with validation
-- `GET /api/contact-inquiries` - Retrieve all contact inquiries (admin functionality)
-- Error handling middleware with structured JSON responses
-- Request logging with performance metrics for API calls
+## Build Configuration
+- **Build Command**: `vite build` outputs to dist/public directory
+- **Output Structure**: index.html + assets/ folder containing bundled JS, CSS, video, and images
+- **Asset Paths**: Absolute root paths (/) for simple deployment at domain root
+- **File Sizes**: ~45MB total (primarily showreel video), JS bundle ~563KB, CSS ~72KB
 
 # External Dependencies
 
 ## Core Technologies
-- **Neon Database**: Serverless PostgreSQL database hosting
 - **Vite**: Frontend build tool with React plugin and development server
+- **Web3Forms**: Contact form submission service for static sites (requires API access key)
 - **Replit Integration**: Development environment with runtime error overlay and cartographer plugins
 
 ## UI & Styling
