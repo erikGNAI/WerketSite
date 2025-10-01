@@ -186,13 +186,13 @@ export default function ContactSection() {
                 transition={{ duration: 0.3 }}
               >
                 <motion.div 
-                  className="w-16 h-16 bg-werket-yellow/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-yellow/30 flex-shrink-0"
+                  className="w-16 h-16 bg-werket-purple/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 border border-werket-purple/30 flex-shrink-0"
                   whileHover={{ 
-                    backgroundColor: "rgba(255, 238, 0, 0.3)",
+                    backgroundColor: "rgba(128, 122, 255, 0.3)",
                     scale: 1.1
                   }}
                 >
-                  <Globe className="text-werket-yellow" size={24} />
+                  <Globe className="text-werket-purple" size={24} />
                 </motion.div>
                 <div>
                   <p className="font-bold text-werket-purple mb-1">Service Area</p>
