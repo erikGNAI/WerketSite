@@ -221,7 +221,7 @@ export default function AboutSection() {
             return (
               <motion.div 
                 key={index}
-                className="text-center p-6 bg-gray-50 backdrop-blur-sm rounded-2xl border border-werket-purple/20"
+                className="text-center p-6 bg-gray-800 backdrop-blur-sm rounded-2xl border border-werket-purple/20"
                 whileHover={{ 
                   scale: 1.05,
                   borderColor: "rgba(255, 238, 0, 0.4)"
@@ -232,7 +232,7 @@ export default function AboutSection() {
               >
                 <IconComponent className="text-werket-yellow mx-auto mb-4" size={32} />
                 <div className="text-3xl font-black text-werket-yellow mb-2">{stat.number}</div>
-                <p className="text-werket-gray font-medium">{stat.label}</p>
+                <p className="text-white font-medium">{stat.label}</p>
               </motion.div>
             );
           })}
