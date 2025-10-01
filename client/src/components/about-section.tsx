@@ -107,7 +107,7 @@ export default function AboutSection() {
               
               {/* Floating Elements */}
               <motion.div 
-                className="absolute top-6 right-6 w-16 h-16 bg-werket-yellow/20 backdrop-blur-sm rounded-full flex items-center justify-center"
+                className="absolute top-6 right-6 w-16 h-16 bg-gray-600 backdrop-blur-sm rounded-full flex items-center justify-center"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               >
