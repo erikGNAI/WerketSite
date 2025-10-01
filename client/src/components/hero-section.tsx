@@ -140,7 +140,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
             >
-              Where <span className="text-werket-yellow font-semibold">bold ideas</span> meet 
+              Where <span className="text-werket-yellow bg-black px-2 py-1 relative inline-block font-semibold">bold ideas</span> meet 
               <span className="text-black font-semibold"> flawless execution</span>
             </motion.p>
             
