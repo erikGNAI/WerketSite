@@ -110,7 +110,7 @@ export default function AboutSection() {
             <div className="absolute -left-8 top-1/2 w-4 h-20 bg-werket-yellow transform -skew-y-12 -translate-y-1/2"></div>
           </h2>
           <p className="text-lg sm:text-xl text-werket-gray max-w-3xl mx-auto px-4 sm:px-0">
-            Two decades of creating <span className="text-werket-yellow font-semibold">unforgettable brand experiences</span> across the globe
+            Two decades of creating <span className="text-werket-yellow bg-black px-2 py-1 font-semibold inline-block">unforgettable brand experiences</span> across the globe
           </p>
         </motion.div>
 
