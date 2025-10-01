@@ -1,8 +1,17 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Zap, Camera, Video } from "lucide-react";
+import qcdImage from "@assets/Screenshot 2025-10-01 at 15.54.03_1759302907322.png";
 
 const projects = [
+  {
+    image: qcdImage,
+    title: "QCD Rebrand",
+    category: "BRANDING",
+    description: "Complete brand identity for dance academy",
+    tags: ["Photos", "Videos", "Design", "Web"],
+    color: "werket-purple"
+  },
   {
     image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
     title: "Tech Startup Rebrand",
