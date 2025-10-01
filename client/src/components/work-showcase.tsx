@@ -185,7 +185,7 @@ export default function WorkShowcase() {
                 >
                   <div className="max-w-2xl">
                     <motion.span 
-                      className={`inline-block px-4 py-2 rounded-full text-sm font-bold mb-4 bg-${projects[currentIndex].color}/20 text-${projects[currentIndex].color === 'werket-yellow' ? 'black' : 'white'} border border-${projects[currentIndex].color}`}
+                      className={`inline-block px-4 py-2 rounded-full text-sm font-bold mb-4 bg-${projects[currentIndex].color} text-${projects[currentIndex].color === 'werket-yellow' ? 'black' : 'white'} border border-${projects[currentIndex].color}`}
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ duration: 0.3, delay: 0.5 }}
