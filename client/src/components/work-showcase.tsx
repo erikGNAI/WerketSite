@@ -197,7 +197,7 @@ export default function WorkShowcase() {
                 <img 
                   src={projects[currentIndex].image}
                   alt={projects[currentIndex].title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
                 
                 {/* Semi-transparent Overlay for Text Readability */}
