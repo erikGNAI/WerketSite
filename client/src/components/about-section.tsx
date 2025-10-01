@@ -128,13 +128,12 @@ export default function AboutSection() {
                 ref={videoRef}
                 src={werketVideo}
                 className="w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-110"
+                style={{ objectPosition: '50% 50%', transform: 'scale(1.5) translateY(0)' }}
                 data-testid="about-video"
                 loop
                 muted
                 playsInline
               />
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-black/40"></div>
               
               {/* Floating Elements */}
               <motion.div 
