@@ -264,7 +264,7 @@ export default function WorkShowcase() {
           </h3>
           <motion.button
             onClick={() => scrollToSection("contact")}
-            className="bg-gradient-to-r from-werket-purple to-werket-yellow text-white px-12 py-4 rounded-full font-bold text-lg hover:scale-105 transition-all duration-300 shadow-2xl"
+            className="bg-werket-purple text-white px-12 py-4 rounded-full font-bold text-lg hover:bg-werket-yellow hover:text-black transition-all duration-300 shadow-2xl"
             whileHover={{ 
               scale: 1.05,
               boxShadow: "0 25px 50px rgba(128, 122, 255, 0.4)" 

@@ -81,7 +81,7 @@ export default function AboutSection() {
             </span>
             <div className="absolute -left-8 top-1/2 w-4 h-20 bg-werket-yellow transform -skew-y-12 -translate-y-1/2"></div>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
+          <p className="text-lg sm:text-xl text-werket-gray max-w-3xl mx-auto px-4 sm:px-0">
             Two decades of creating <span className="text-werket-yellow font-semibold">unforgettable brand experiences</span> across the globe
           </p>
         </motion.div>
@@ -124,7 +124,7 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <motion.p 
-              className="text-base sm:text-lg text-gray-600 mb-6 leading-relaxed"
+              className="text-base sm:text-lg text-werket-gray mb-6 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
@@ -133,7 +133,7 @@ export default function AboutSection() {
             </motion.p>
             
             <motion.p 
-              className="text-lg text-gray-600 mb-12 leading-relaxed"
+              className="text-lg text-werket-gray mb-12 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
@@ -159,8 +159,8 @@ export default function AboutSection() {
                     }}
                   >
                     <IconComponent className="text-werket-yellow mx-auto mb-3" size={36} />
-                    <h4 className="font-bold text-black mb-1">{value.label}</h4>
-                    <p className="text-sm text-gray-600">{value.description}</p>
+                    <h4 className="font-bold text-werket-purple mb-1">{value.label}</h4>
+                    <p className="text-sm text-werket-gray">{value.description}</p>
                   </motion.div>
                 );
               })}
@@ -168,7 +168,7 @@ export default function AboutSection() {
 
             <motion.button
               onClick={() => scrollToSection("contact")}
-              className="bg-werket-yellow text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-yellow-400 transition-all duration-300 w-full sm:w-auto"
+              className="bg-werket-purple text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-werket-yellow hover:text-black transition-all duration-300 w-full sm:w-auto"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-testid="button-learn-more"
@@ -202,7 +202,7 @@ export default function AboutSection() {
               >
                 <IconComponent className="text-werket-yellow mx-auto mb-4" size={32} />
                 <div className="text-3xl font-black text-werket-yellow mb-2">{stat.number}</div>
-                <p className="text-gray-600 font-medium">{stat.label}</p>
+                <p className="text-werket-gray font-medium">{stat.label}</p>
               </motion.div>
             );
           })}

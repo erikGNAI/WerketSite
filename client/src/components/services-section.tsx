@@ -250,7 +250,7 @@ export default function ServicesSection() {
             Ready to <span className="text-werket-purple">elevate</span> your brand?
           </h3>
           <motion.button
-            className="bg-werket-purple text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-purple-600 transition-all duration-300 w-full sm:w-auto"
+            className="bg-werket-purple text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-werket-yellow hover:text-black transition-all duration-300 w-full sm:w-auto"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             data-testid="button-get-started"

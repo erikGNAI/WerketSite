@@ -80,7 +80,7 @@ export default function Navigation() {
               ))}
               <button
                 onClick={() => scrollToSection("contact")}
-                className="bg-werket-purple text-white px-4 sm:px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-200 font-medium text-sm sm:text-base"
+                className="bg-werket-purple text-white px-4 sm:px-6 py-2 rounded-full hover:bg-werket-yellow hover:text-black transition-all duration-200 font-medium text-sm sm:text-base"
                 data-testid="nav-contact-button"
               >
                 Contact
@@ -133,7 +133,7 @@ export default function Navigation() {
             ))}
             <button
               onClick={() => scrollToSection("contact")}
-              className="bg-werket-purple text-white px-6 py-3 rounded-full hover:bg-opacity-90 transition-all duration-200 font-medium text-center text-sm sm:text-base"
+              className="bg-werket-purple text-white px-6 py-3 rounded-full hover:bg-werket-yellow hover:text-black transition-all duration-200 font-medium text-center text-sm sm:text-base"
               data-testid="mobile-nav-contact-button"
             >
               Contact
