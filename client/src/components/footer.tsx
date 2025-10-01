@@ -16,7 +16,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black text-white py-16">
+    <footer className="bg-werket-purple text-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
@@ -26,20 +26,20 @@ export default function Footer() {
               className="h-8 w-auto mb-6 filter brightness-0 invert"
               data-testid="footer-logo"
             />
-            <p className="text-gray-300 mb-6 max-w-md">
+            <p className="text-white/90 mb-6 max-w-md">
               Creative branding agency with in-house production. We innovate brands and produce bespoke visual media for businesses ready to take it to the next level.
             </p>
             <div className="flex space-x-4">
               <a 
                 href="#" 
-                className="w-10 h-10 bg-werket-purple rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-colors"
+                className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-werket-yellow hover:text-black transition-colors"
                 data-testid="footer-social-instagram"
               >
                 <Instagram size={20} />
               </a>
               <a 
                 href="#" 
-                className="w-10 h-10 bg-werket-purple rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-colors"
+                className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-werket-yellow hover:text-black transition-colors"
                 data-testid="footer-social-linkedin"
               >
                 <Linkedin size={20} />
@@ -49,7 +49,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-lg font-semibold mb-4">Services</h3>
-            <ul className="space-y-2 text-gray-300">
+            <ul className="space-y-2 text-white/90">
               <li>
                 <button 
                   onClick={() => scrollToSection("services")}
@@ -100,7 +100,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-lg font-semibold mb-4">Company</h3>
-            <ul className="space-y-2 text-gray-300">
+            <ul className="space-y-2 text-white/90">
               <li>
                 <button 
                   onClick={() => scrollToSection("about")}
@@ -132,8 +132,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-600 mt-12 pt-8 text-center">
-          <p className="text-gray-300">
+        <div className="border-t border-white/20 mt-12 pt-8 text-center">
+          <p className="text-white/90">
             &copy; 2024 Werket Creative Agency. All rights reserved. Based in Melbourne, Australia.
           </p>
         </div>
