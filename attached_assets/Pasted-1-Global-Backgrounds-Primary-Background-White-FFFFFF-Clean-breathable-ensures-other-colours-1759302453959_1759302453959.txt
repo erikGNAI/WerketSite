@@ -1,0 +1,51 @@
+1. Global Backgrounds
+Primary Background: White (#FFFFFF)
+→ Clean, breathable, ensures other colours pop.
+Secondary Backgrounds / Sections: Light Gray (#f5f5f5 or #eaeaea, derived from #686868 at ~5–10% opacity)
+→ Used to break up sections, improve scannability.
+2. Typography
+Headers (H1–H3): Purple (#807aff)
+Body Text: Gray (#686868)
+High-contrast / Small Text (legal, disclaimers): Black (#000000)
+Links: Purple (#807aff) → On hover: Yellow underline/accent
+3. Navigation (Header & Footer)
+Nav Bar Background: White or Purple (#807aff) depending on design mode
+Nav Links:
+Default: Gray (#686868)
+Active / Hover: Purple (#807aff) with Yellow (#ffee00) underline highlight
+CTA Button (Nav): Yellow (#ffee00) with Purple text
+4. Buttons & Calls to Action
+Primary CTA:
+Background: Purple (#807aff)
+Text: White (#FFFFFF)
+Hover: Yellow (#ffee00) background with Black text
+Secondary CTA:
+Border: Purple (#807aff)
+Text: Purple (#807aff)
+Hover: Yellow background, Purple text
+5. Cards, Panels & UI Elements
+Card Background: White (#FFFFFF)
+Card Title: Purple (#807aff)
+Card Text: Gray (#686868)
+Accent Icons / Badges: Yellow (#ffee00)
+Dividers / Lines: Light Gray (#d9d9d9, derived from neutral)
+6. Forms & Inputs
+Input Borders: Gray (#686868, 40% opacity)
+Input Text: Black (#000000)
+Focus / Active State: Purple (#807aff) outline or glow
+Submit Button: Purple (#807aff) → Hover: Yellow (#ffee00)
+7. Footer
+Background: Purple (#807aff)
+Text: White (#FFFFFF)
+Links: Yellow (#ffee00) hover states
+Icons: White base, Yellow hover
+8. Special Elements
+Highlight Blocks / Stats / Key Numbers: Yellow (#ffee00)
+Alerts / Notifications: Purple base (#807aff) with Yellow badge/icon
+Illustrations / Graphics: Lead with Purple, use Yellow sparingly for punch, Gray for support, Black for outlines
+✅ Ratio Check (Matches your rules)
+Purple: 40% → Headers, buttons, nav highlights, big visuals
+Yellow: 20% → CTAs, hover states, accents
+Gray: 20% → Body text, dividers, secondary UI
+Black: 10% → Contrast text, outlines
+White: 10% → Space & clarity
