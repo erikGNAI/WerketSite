@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import showreelVideo from "@assets/Showreel V2_1758180594907.mp4";
 
 export default function HeroSection() {
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const toggleMute = () => {
@@ -136,9 +136,9 @@ export default function HeroSection() {
                   src={showreelVideo}
                   className="w-full h-full object-cover"
                   autoPlay
-                  muted
                   loop
                   playsInline
+                  controls
                   data-testid="hero-showreel-video"
                 />
                 
