@@ -96,9 +96,9 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-black text-white relative overflow-hidden">
+    <section id="contact" className="py-24 bg-gray-50 text-black relative overflow-hidden">
       {/* Background Elements */}
-      <div className="absolute inset-0 opacity-20">
+      <div className="absolute inset-0 opacity-10">
         <motion.div 
           className="absolute top-40 left-20 w-32 h-32 bg-werket-yellow rounded-full blur-3xl"
           animate={{
@@ -134,19 +134,19 @@ export default function ContactSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 relative">
-            LET'S <span className="text-werket-yellow relative">
+          <h2 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 relative text-werket-purple">
+            LET'S <span className="text-werket-yellow bg-black px-4 py-2 relative inline-block">
               CREATE
               <div className="absolute -top-1 -right-2 sm:-top-2 sm:-right-4 w-4 h-4 sm:w-8 sm:h-8 bg-werket-purple transform rotate-45"></div>
             </span><br />
-            SOMETHING <span className="text-werket-purple relative">
+            SOMETHING <span className="relative">
               AMAZING
               <div className="absolute bottom-0 left-0 w-12 h-2 sm:w-20 sm:h-3 bg-werket-yellow"></div>
               <div className="absolute -top-2 right-1/3 w-3 h-6 sm:w-6 sm:h-12 bg-werket-gray transform skew-x-12"></div>
             </span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4 sm:px-0">
-            Ready to <span className="text-werket-yellow font-semibold">transform your brand</span>? Let's discuss your vision and make it reality.
+          <p className="text-lg sm:text-xl text-werket-gray max-w-3xl mx-auto px-4 sm:px-0">
+            Ready to <span className="text-werket-yellow bg-black px-2 py-1 font-semibold">transform your brand</span>? Let's discuss your vision and make it reality.
           </p>
         </motion.div>
 
@@ -173,8 +173,8 @@ export default function ContactSection() {
                   <MapPin className="text-werket-purple" size={24} />
                 </motion.div>
                 <div>
-                  <p className="font-bold text-werket-yellow mb-1">Location</p>
-                  <p className="text-gray-300">Melbourne, Australia</p>
+                  <p className="font-bold text-werket-purple mb-1">Location</p>
+                  <p className="text-werket-gray">Melbourne, Australia</p>
                 </div>
               </motion.div>
 
@@ -193,8 +193,8 @@ export default function ContactSection() {
                   <Mail className="text-werket-yellow" size={24} />
                 </motion.div>
                 <div>
-                  <p className="font-bold text-werket-yellow mb-1">Email</p>
-                  <p className="text-gray-300">hello@werket.com.au</p>
+                  <p className="font-bold text-werket-purple mb-1">Email</p>
+                  <p className="text-werket-gray">hello@werket.com.au</p>
                 </div>
               </motion.div>
 
@@ -213,18 +213,18 @@ export default function ContactSection() {
                   <Phone className="text-werket-purple" size={24} />
                 </motion.div>
                 <div>
-                  <p className="font-bold text-werket-yellow mb-1">Phone</p>
-                  <p className="text-gray-300">+61 3 1234 5678</p>
+                  <p className="font-bold text-werket-purple mb-1">Phone</p>
+                  <p className="text-werket-gray">+61 3 1234 5678</p>
                 </div>
               </motion.div>
             </div>
 
             <div className="border-t border-werket-purple/20 pt-8">
-              <p className="text-werket-yellow mb-6 font-semibold">Follow Our Journey:</p>
+              <p className="text-werket-purple mb-6 font-semibold">Follow Our Journey:</p>
               <div className="flex space-x-4">
                 <motion.a 
                   href="#" 
-                  className="w-14 h-14 bg-werket-purple rounded-2xl flex items-center justify-center text-white"
+                  className="w-14 h-14 bg-werket-purple rounded-2xl flex items-center justify-center text-white hover:bg-werket-yellow hover:text-black transition-colors"
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
                   data-testid="social-instagram"
@@ -233,7 +233,7 @@ export default function ContactSection() {
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="w-14 h-14 bg-werket-yellow rounded-2xl flex items-center justify-center text-black"
+                  className="w-14 h-14 bg-werket-yellow rounded-2xl flex items-center justify-center text-black hover:bg-werket-purple hover:text-white transition-colors"
                   whileHover={{ scale: 1.1, rotate: -5 }}
                   whileTap={{ scale: 0.95 }}
                   data-testid="social-linkedin"
@@ -250,7 +250,7 @@ export default function ContactSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <div className="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-werket-purple/20 shadow-2xl">
+            <div className="bg-white backdrop-blur-xl p-8 rounded-3xl border border-werket-purple/30 shadow-2xl">
               <motion.div 
                 className="flex items-center mb-8"
                 initial={{ opacity: 0, y: 20 }}
@@ -258,7 +258,7 @@ export default function ContactSection() {
                 transition={{ delay: 0.4 }}
               >
                 <Sparkles className="text-werket-yellow mr-3" size={24} />
-                <h3 className="text-2xl font-bold text-white">Start Your Project</h3>
+                <h3 className="text-2xl font-bold text-werket-purple">Start Your Project</h3>
               </motion.div>
 
               <Form {...form}>
@@ -269,11 +269,11 @@ export default function ContactSection() {
                       name="firstName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-gray-300">First Name</FormLabel>
+                          <FormLabel className="text-werket-gray">First Name</FormLabel>
                           <FormControl>
                             <Input 
                               {...field} 
-                              className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                              className="bg-white text-black placeholder:text-werket-gray border border-werket-purple/30 focus:ring-2 focus:ring-werket-purple focus:border-werket-purple"
                               data-testid="input-firstname" 
                             />
                           </FormControl>
@@ -286,11 +286,11 @@ export default function ContactSection() {
                       name="lastName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-gray-300">Last Name</FormLabel>
+                          <FormLabel className="text-werket-gray">Last Name</FormLabel>
                           <FormControl>
                             <Input 
                               {...field} 
-                              className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                              className="bg-white text-black placeholder:text-werket-gray border border-werket-purple/30 focus:ring-2 focus:ring-werket-purple focus:border-werket-purple"
                               data-testid="input-lastname" 
                             />
                           </FormControl>
@@ -305,15 +305,15 @@ export default function ContactSection() {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">Email</FormLabel>
+                        <FormLabel className="text-werket-gray">Email</FormLabel>
                         <FormControl>
                           <Input 
                             type="email" 
                             {...field} 
-                            className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                            className="bg-white text-black placeholder:text-werket-gray border border-werket-purple/30 focus:ring-2 focus:ring-werket-purple focus:border-werket-purple"
                             data-testid="input-email" 
-                          />
-                        </FormControl>
+                            />
+                          </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -324,12 +324,12 @@ export default function ContactSection() {
                     name="company"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">Company</FormLabel>
+                        <FormLabel className="text-werket-gray">Company</FormLabel>
                         <FormControl>
                           <Input 
                             {...field} 
                             value={field.value || ""}
-                            className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow"
+                            className="bg-white text-black placeholder:text-werket-gray border border-werket-purple/30 focus:ring-2 focus:ring-werket-purple focus:border-werket-purple"
                             data-testid="input-company" 
                           />
                         </FormControl>
@@ -343,21 +343,21 @@ export default function ContactSection() {
                     name="service"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">Service Interest</FormLabel>
+                        <FormLabel className="text-werket-gray">Service Interest</FormLabel>
                         <Select onValueChange={field.onChange} value={field.value || ""}>
                           <FormControl>
                             <SelectTrigger 
-                              className="bg-white/10 border-werket-purple/30 text-white focus:border-werket-yellow"
+                              className="bg-white text-black border border-werket-purple/30 focus:ring-2 focus:ring-werket-purple focus:border-werket-purple"
                               data-testid="select-service"
                             >
                               <SelectValue placeholder="Select a service" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-werket-purple/30">
-                            <SelectItem value="branding" className="text-white hover:bg-werket-purple/20">Creative Branding</SelectItem>
-                            <SelectItem value="production" className="text-white hover:bg-werket-purple/20">Content Production</SelectItem>
-                            <SelectItem value="campaigns" className="text-white hover:bg-werket-purple/20">Integrated Campaigns</SelectItem>
-                            <SelectItem value="consultation" className="text-white hover:bg-werket-purple/20">Consultation</SelectItem>
+                          <SelectContent className="bg-white border border-werket-purple/30">
+                            <SelectItem value="branding" className="text-black hover:bg-werket-purple/10">Creative Branding</SelectItem>
+                            <SelectItem value="production" className="text-black hover:bg-werket-purple/10">Content Production</SelectItem>
+                            <SelectItem value="campaigns" className="text-black hover:bg-werket-purple/10">Integrated Campaigns</SelectItem>
+                            <SelectItem value="consultation" className="text-black hover:bg-werket-purple/10">Consultation</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
@@ -370,13 +370,13 @@ export default function ContactSection() {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-300">Message</FormLabel>
+                        <FormLabel className="text-werket-gray">Message</FormLabel>
                         <FormControl>
                           <Textarea 
                             {...field} 
                             rows={4}
                             placeholder="Tell us about your vision..."
-                            className="bg-white/10 border-werket-purple/30 text-white placeholder:text-gray-400 focus:border-werket-yellow resize-none"
+                            className="bg-white text-black placeholder:text-werket-gray border border-werket-purple/30 focus:ring-2 focus:ring-werket-purple focus:border-werket-purple resize-none"
                             data-testid="textarea-message"
                           />
                         </FormControl>
@@ -405,7 +405,7 @@ export default function ContactSection() {
                   >
                     <Button 
                       type="submit" 
-                      className="w-full bg-werket-yellow text-black py-4 rounded-2xl font-bold text-lg hover:bg-yellow-400 transition-all duration-300 group"
+                      className="w-full bg-werket-purple text-white py-4 rounded-2xl font-bold text-lg hover:bg-werket-yellow hover:text-black transition-all duration-300 group"
                       disabled={isSubmitting}
                       data-testid="button-submit-contact"
                     >
