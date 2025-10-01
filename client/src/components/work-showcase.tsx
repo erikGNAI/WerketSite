@@ -122,7 +122,9 @@ export default function WorkShowcase() {
                 whileHover={{ scale: 1.05, backgroundColor: "rgba(128, 122, 255, 0.1)" }}
                 transition={{ duration: 0.3 }}
               >
-                <IconComponent className="text-werket-yellow mx-auto mb-4" size={48} />
+                <div className="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                  <IconComponent className="text-werket-yellow" size={48} />
+                </div>
                 <h3 className="text-lg font-bold mb-2 text-werket-yellow">{point.title}</h3>
                 <p className="text-werket-gray">{point.description}</p>
               </motion.div>
