@@ -168,7 +168,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              <span className="text-werket-yellow font-semibold">Werket is more than just a creative agency</span> — it's a harmonious blend of innovative strategies and stunning visual content that elevates your brand to new heights.
+              <span className="text-werket-yellow bg-black px-2 py-1 font-semibold inline-block">Werket is more than just a creative agency</span> — it's a harmonious blend of innovative strategies and stunning visual content that elevates your brand to new heights.
             </motion.p>
             
             {/* Values Grid */}
@@ -188,7 +188,9 @@ export default function AboutSection() {
                       backgroundColor: "rgba(128, 122, 255, 0.1)"
                     }}
                   >
-                    <IconComponent className="text-werket-yellow mx-auto mb-3" size={36} />
+                    <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <IconComponent className="text-werket-yellow" size={36} />
+                    </div>
                     <h4 className="font-bold text-werket-purple mb-1">{value.label}</h4>
                     <p className="text-sm text-werket-gray">{value.description}</p>
                   </motion.div>

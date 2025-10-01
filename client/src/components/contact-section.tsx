@@ -240,7 +240,9 @@ export default function ContactSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <Sparkles className="text-werket-yellow mr-3" size={24} />
+                <div className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center mr-3">
+                  <Sparkles className="text-werket-yellow" size={24} />
+                </div>
                 <h3 className="text-2xl font-bold text-werket-purple">Start Your Project</h3>
               </motion.div>
 

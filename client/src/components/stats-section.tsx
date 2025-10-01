@@ -161,7 +161,7 @@ export default function StatsSection() {
 
                   <motion.div 
                     className={`text-5xl md:text-6xl font-black mb-3 ${
-                      stat.color === 'werket-yellow' ? 'text-werket-yellow' : 'text-werket-purple'
+                      stat.color === 'werket-yellow' ? 'text-werket-yellow bg-black px-3 py-1 inline-block' : 'text-werket-purple'
                     }`}
                     data-testid={`stat-value-${index}`}
                     initial={{ scale: 0 }}
