@@ -1,10 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
-import { useRef } from "react";
-import showreelVideo from "@assets/Showreel V2_1758180594907.mp4";
 
 export default function HeroSection() {
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -123,14 +120,11 @@ export default function HeroSection() {
               transition={{ duration: 1, delay: 0.6 }}
             >
               <div className="relative aspect-video w-full overflow-hidden rounded-lg border-4 border-werket-purple shadow-2xl">
-                <video 
-                  ref={videoRef}
-                  src={showreelVideo}
-                  className="w-full h-full object-cover"
-                  autoPlay
-                  loop
-                  playsInline
-                  controls
+                <iframe 
+                  src="https://www.youtube.com/embed/1SFM_d_P8os?autoplay=1&mute=1&loop=1&playlist=1SFM_d_P8os&controls=1"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
                   data-testid="hero-showreel-video"
                 />
               </div>
