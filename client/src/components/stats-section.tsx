@@ -130,7 +130,7 @@ export default function StatsSection() {
                 viewport={{ once: true }}
               >
                 <motion.div 
-                  className="relative bg-gray-50 backdrop-blur-sm rounded-3xl p-8 border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
+                  className="relative bg-gray-50 rounded-3xl p-8 border border-werket-purple/20 hover:border-werket-yellow/40 transition-all duration-300"
                   whileHover={{ 
                     scale: 1.05,
                     backgroundColor: "rgba(128, 122, 255, 0.05)"
