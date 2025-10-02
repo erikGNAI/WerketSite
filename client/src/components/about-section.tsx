@@ -1,7 +1,5 @@
 import { Lightbulb, Handshake, Eye, BookOpen, Globe, Zap } from "lucide-react";
 import { motion } from "framer-motion";
-import { useRef, useEffect } from "react";
-import werketVideo from "@assets/Werket Productions_1759304902215.mov";
 
 const values = [
   { icon: Lightbulb, label: "Innovation", description: "Cutting-edge creative solutions" },
@@ -18,32 +16,6 @@ const stats = [
 ];
 
 export default function AboutSection() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const videoElement = videoRef.current;
-    if (!videoElement) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            videoElement.play().catch((error) => {
-              console.log("Video autoplay prevented:", error);
-            });
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    observer.observe(videoElement);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -123,21 +95,18 @@ export default function AboutSection() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="relative overflow-hidden rounded-3xl">
-              <video 
-                ref={videoRef}
-                src={werketVideo}
-                className="w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-110"
-                style={{ objectPosition: '50% 50%', transform: 'scale(1.5) translateY(0)' }}
+            <div className="relative overflow-hidden rounded-3xl aspect-video">
+              <iframe 
+                src="https://www.youtube.com/embed/xGkxcSEQsFk?autoplay=1&mute=1&loop=1&playlist=xGkxcSEQsFk&controls=1"
+                className="w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
                 data-testid="about-video"
-                loop
-                muted
-                playsInline
               />
               
               {/* Floating Elements */}
               <motion.div 
-                className="absolute top-6 right-6 w-16 h-16 bg-gray-600 backdrop-blur-sm rounded-full flex items-center justify-center"
+                className="absolute top-6 right-6 w-16 h-16 bg-gray-600 backdrop-blur-sm rounded-full flex items-center justify-center pointer-events-none"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               >
